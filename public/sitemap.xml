@@ -3,7 +3,7 @@
         xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://aws-reinvent-kwara.vercel.app/</loc>
-    <lastmod>2026-11-03</lastmod>
+    <lastmod>2026-11-21</lastmod>
     <changefreq>daily</changefreq>
     <priority>1.0</priority>
     <image:image>
@@ -11,5 +11,11 @@
       <image:title>AWS re:Invent 2026 Kwara State Watch &amp; Build Party</image:title>
       <image:caption>Official AWS re:Invent 2026 Kwara State Watch &amp; Build Party by SBG UNILORIN and KWASU at Ilorin Innovation Hub</image:caption>
     </image:image>
+  </url>
+  <url>
+    <loc>https://aws-reinvent-kwara.vercel.app/badge</loc>
+    <lastmod>2026-11-21</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
   </url>
 </urlset>

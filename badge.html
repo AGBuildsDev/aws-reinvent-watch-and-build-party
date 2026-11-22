@@ -1,0 +1,1537 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <!-- Primary Page Title & SEO Meta -->
+  <title>Builder Badge Generator — AWS re:Invent 2026 Kwara State Watch &amp; Build Party</title>
+  <meta name="title" content="Builder Badge Generator — AWS re:Invent 2026 Kwara State Watch &amp; Build Party" />
+  <meta name="description" content="Create your official 'I will be Attending' flyer for the AWS re:Invent 2026 Kwara State Watch &amp; Build Party (UNILORIN × KWASU) at Ilorin Innovation Hub." />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <meta name="google-site-verification" content="iFhbadFeZSBF6qy1t4vYul_VxKtK3XqxUWI1qRfYH2I" />
+  <meta name="theme-color" content="#0B1120" />
+
+  <link rel="canonical" id="canonical-url" href="https://aws-reinvent-kwara.vercel.app/badge" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="apple-touch-icon" href="/og-preview.jpg" />
+
+  <!-- Open Graph / Social Sharing -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="AWS re:Invent 2026 Kwara State Watch &amp; Build Party" />
+  <meta property="og:url" content="https://aws-reinvent-kwara.vercel.app/badge" />
+  <meta property="og:title" content="Generate Your AWS re:Invent 2026 Kwara Builder Badge" />
+  <meta property="og:description" content="Upload your headshot and personalize your official 'I will be Attending' spotlight flyer for AWS re:Invent 2026 Kwara State Watch &amp; Build Party." />
+  <meta property="og:image" content="https://aws-reinvent-kwara.vercel.app/og-preview.jpg" />
+
+  <!-- Twitter / X Cards -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Generate Your AWS re:Invent 2026 Kwara Builder Badge" />
+  <meta name="twitter:description" content="Personalize your official 'I will be Attending' flyer for the AWS re:Invent 2026 Kwara State Watch &amp; Build Party (UNILORIN × KWASU)." />
+  <meta name="twitter:image" content="https://aws-reinvent-kwara.vercel.app/og-preview.jpg" />
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800;900&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Inter"', 'sans-serif'],
+            heading: ['"Plus Jakarta Sans"', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'ui-monospace', 'monospace'],
+          },
+          colors: {
+            aws: {
+              squid: '#0F172A',
+              squidDark: '#0B1120',
+              squidCard: '#1E293B',
+              orange: '#FF9900',
+              orangeHover: '#EC7211',
+              offwhite: '#F8FAFC',
+              slateMuted: '#94A3B8',
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    html, body {
+      overflow-x: clip;
+    }
+    ::selection {
+      background-color: #8B5CF6;
+      color: #FFFFFF;
+    }
+    .builder-grid {
+      background-size: 40px 40px;
+      background-image:
+        linear-gradient(to right, rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+      mask-image: radial-gradient(ellipse 80% 65% at 50% 25%, #000 35%, transparent 85%);
+      -webkit-mask-image: radial-gradient(ellipse 80% 65% at 50% 25%, #000 35%, transparent 85%);
+    }
+    .glass-surface {
+      background: rgba(15, 23, 42, 0.78);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+    }
+  </style>
+</head>
+
+<body class="bg-[#0B1120] text-slate-100 font-sans antialiased min-h-screen flex flex-col relative">
+
+  <!-- Subtle Background Grid -->
+  <div class="fixed inset-0 pointer-events-none z-0 overflow-hidden">
+    <div class="absolute inset-0 builder-grid"></div>
+  </div>
+
+  <!-- Top Navigation Bar (Clean 3-Zone Header) -->
+  <header class="sticky top-0 z-40 backdrop-blur-md bg-[#0B1120]/90 border-b border-white/10">
+    <div class="max-w-6xl mx-auto px-3 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between gap-2 sm:gap-4">
+      <!-- Brand Wordmark -->
+      <a href="/" class="font-heading font-bold text-xs min-[380px]:text-sm sm:text-base tracking-tight text-white whitespace-nowrap shrink-0 hover:text-emerald-300 transition-colors">
+        SBG UNILORIN <span class="text-[#FF9900]">×</span> KWASU
+      </a>
+
+      <!-- Navigation Links -->
+      <nav class="hidden md:flex items-center md:gap-4 lg:gap-6 text-xs lg:text-sm font-medium text-slate-300" aria-label="Primary Navigation">
+        <a href="/" class="hover:text-white transition-colors whitespace-nowrap shrink-0">Event Home</a>
+        <a href="/#about" class="hover:text-white transition-colors whitespace-nowrap shrink-0">About</a>
+        <a href="/#highlights" class="hover:text-white transition-colors whitespace-nowrap shrink-0">Highlights</a>
+        <a href="/#venue" class="hover:text-white transition-colors whitespace-nowrap shrink-0">Venue</a>
+        <a href="/badge" aria-current="page" class="text-emerald-300 font-semibold whitespace-nowrap shrink-0 underline underline-offset-4 decoration-emerald-400/70">Builder Badge</a>
+      </nav>
+
+      <!-- Primary Action -->
+      <div class="flex items-center gap-1.5 sm:gap-3 shrink-0">
+        <a href="/" class="md:hidden text-[11px] min-[380px]:text-xs font-medium text-slate-300 hover:text-white whitespace-nowrap shrink-0 px-2 py-2 rounded-lg hover:bg-white/5 transition-colors">
+          <span class="min-[400px]:hidden">Home</span>
+          <span class="hidden min-[400px]:inline">Event Home</span>
+        </a>
+        <a href="https://trankets.com/events/aws-re-invent" target="_blank" rel="noopener noreferrer"
+           class="inline-flex items-center justify-center gap-1.5 bg-[#FF9900] hover:bg-[#EC7211] text-slate-950 font-heading font-bold px-3 min-[380px]:px-3.5 sm:px-4 py-2 rounded-xl text-[11px] min-[380px]:text-xs sm:text-sm whitespace-nowrap shrink-0 transition-colors">
+          <span class="min-[420px]:hidden">Register</span>
+          <span class="hidden min-[420px]:inline">Register on Trankets</span>
+          <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M14 5l7 7m0 0l-7 7m7-7H3" />
+          </svg>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Badge Studio Content -->
+  <main class="relative z-10 flex-1 py-6 sm:py-10">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+
+      <!-- Page Header -->
+      <div class="max-w-2xl mb-6 sm:mb-8">
+        <div class="flex flex-wrap items-center gap-2 text-xs text-slate-400 mb-2">
+          <span>AWS re:Invent 2026</span>
+          <span aria-hidden="true">·</span>
+          <span>Kwara State Watch &amp; Build Party</span>
+          <span aria-hidden="true">·</span>
+          <span>Saturday, 5th Dec 2026</span>
+        </div>
+        <h1 class="font-heading text-2xl sm:text-4xl font-extrabold text-white tracking-tight mb-2" style="text-wrap: balance;">
+          Create Your Attendance Badge
+        </h1>
+        <p class="text-sm sm:text-base text-slate-400 leading-relaxed">
+          Add your name and photo to personalize the official event flyer, then download or share directly to WhatsApp, X, or Instagram.
+        </p>
+      </div>
+
+      <!-- Responsive Grid: Live Badge Preview FIRST on mobile, Side-by-Side (Controls Left / Sticky Preview Right) on Desktop -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 lg:gap-10 items-start">
+
+        <!-- Live Flyer Preview: Top on Mobile (order-1), Sticky Right Column on Desktop (lg:order-2) -->
+        <section class="order-1 lg:order-2 lg:col-span-7 lg:sticky lg:top-24 flex flex-col items-center w-full" aria-label="Live Flyer Preview">
+          <div class="w-full max-w-[440px] sm:max-w-[480px] lg:max-w-[500px]">
+            <div class="flex items-center justify-between text-xs text-slate-400 mb-2 px-1">
+              <span>Live Flyer Preview</span>
+              <span class="font-mono tabular-nums">1500 × 1715 px PNG</span>
+            </div>
+
+            <!-- Exact Proportion Wrapper Matching /assets/aistudio/WA_1795277052735_80ac71a6.png (3752 x 4290) -->
+            <div
+              id="flyer-preview-stage"
+              ondragover="handleDragOver(event)"
+              ondragleave="handleDragLeave(event)"
+              ondrop="handleFileDrop(event)"
+              class="relative w-full aspect-[3752/4290] rounded-xl overflow-hidden border border-white/15 shadow-2xl bg-[#11161F] select-none transition-shadow"
+            >
+              <!-- Official Base Flyer Template -->
+              <img
+                id="flyer-template-img"
+                src="/assets/aistudio/WA_1795277052735_80ac71a6.png"
+                alt="AWS re:Invent Kwara State Watch & Build Party Flyer Template"
+                class="w-full h-full object-cover block pointer-events-none"
+              />
+
+              <!-- Exact Photo Cutout Overlay (Pixels: 1182, 1567, 1403x1382 on 3752x4290) -->
+              <button
+                type="button"
+                id="preview-photo-btn"
+                onclick="handlePreviewPhotoClick()"
+                title="Click or drop a photo here"
+                class="absolute overflow-hidden cursor-pointer group focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400"
+                style="left: 31.5032%; top: 36.5268%; width: 37.3934%; height: 32.2145%;"
+              >
+                <img
+                  id="badge-display-photo"
+                  src=""
+                  alt="Uploaded Attendee Portrait"
+                  class="hidden w-full h-full object-cover object-center"
+                />
+                <div
+                  id="badge-photo-placeholder"
+                  class="w-full h-full flex flex-col items-center justify-center text-slate-700 bg-transparent group-hover:bg-black/10 transition-colors p-2 text-center"
+                >
+                  <svg class="w-7 h-7 sm:w-10 sm:h-10 text-slate-600 mb-1.5 opacity-80" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z" />
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M15 13a3 3 0 11-6 0 3 3 0 016 0z" />
+                  </svg>
+                  <span class="font-heading font-bold text-[10px] sm:text-xs text-slate-700 leading-tight">
+                    Tap to Add Photo
+                  </span>
+                </div>
+              </button>
+
+              <!-- Exact Gradient Name Banner Overlay (Pixels: 1188, 3025, 1398x221 on 3752x4290) -->
+              <div
+                id="badge-name-box"
+                class="absolute flex items-center justify-center px-2.5 text-center pointer-events-none overflow-hidden"
+                style="left: 31.6631%; top: 70.5128%; width: 37.2601%; height: 5.1515%;"
+              >
+                <span
+                  id="badge-display-name"
+                  class="font-heading font-extrabold text-white leading-[1.08] tracking-tight drop-shadow-[0_1px_3px_rgba(0,0,0,0.45)] w-full break-words"
+                  style="font-size: 18px;"
+                >
+                  Kwara Builder
+                </span>
+              </div>
+            </div>
+
+            <!-- Hidden Canvas for Crisp PNG Export -->
+            <canvas id="badge-export-canvas" width="1500" height="1715" class="hidden"></canvas>
+          </div>
+        </section>
+
+        <!-- Editing Controls: Below Preview on Mobile (order-2), Left Column on Desktop (lg:order-1) -->
+        <section class="order-2 lg:order-1 lg:col-span-5 glass-surface rounded-2xl p-4 sm:p-7 border border-white/10 shadow-xl w-full" aria-label="Badge Customization Controls">
+          <div class="flex items-center justify-between gap-3 mb-1">
+            <h2 class="font-heading text-lg font-bold text-white">
+              Customize Badge
+            </h2>
+            <button
+              type="button"
+              onclick="resetBadgeForm()"
+              class="text-xs font-medium text-slate-400 hover:text-white transition-colors cursor-pointer"
+            >
+              Reset
+            </button>
+          </div>
+          <p class="text-xs text-slate-400 mb-5">
+            Updates live as you type or pick a photo.
+          </p>
+
+          <form onsubmit="event.preventDefault();" class="space-y-5">
+
+            <!-- Attendee Name -->
+            <div>
+              <label for="badge-name-input" class="block text-xs font-medium text-slate-300 mb-1.5">
+                Full Name or Handle
+              </label>
+              <input
+                type="text"
+                id="badge-name-input"
+                maxlength="34"
+                value="Kwara Builder"
+                oninput="updateBadgePreview()"
+                onchange="updateBadgePreview()"
+                onblur="prewarmExportOnIntent()"
+                placeholder="e.g. Abdussomad Gbadamosi"
+                class="w-full bg-slate-950/90 border border-white/15 focus:border-emerald-400 rounded-xl px-4 py-3 text-sm text-white font-medium placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-emerald-400/25 transition-colors"
+              />
+              <div class="mt-1.5 flex items-center justify-between text-[11px] text-slate-500">
+                <span>Fits automatically inside the gradient banner</span>
+                <span id="name-char-count" class="tabular-nums">13/34</span>
+              </div>
+            </div>
+
+            <!-- Photo Upload -->
+            <div>
+              <label class="block text-xs font-medium text-slate-300 mb-1.5">
+                Your Photo
+              </label>
+              <input
+                type="file"
+                id="badge-photo-input"
+                accept="image/*"
+                onchange="handleBadgePhotoUpload(event)"
+                class="hidden"
+              />
+
+              <!-- Upload Drop Trigger -->
+              <button
+                type="button"
+                id="photo-upload-btn"
+                onclick="document.getElementById('badge-photo-input').click()"
+                ondragover="handleDragOver(event)"
+                ondragleave="handleDragLeave(event)"
+                ondrop="handleFileDrop(event)"
+                class="w-full p-4 rounded-xl border border-dashed border-emerald-500/40 hover:border-emerald-400 bg-slate-950/75 hover:bg-emerald-950/20 text-left transition-colors flex items-center justify-between gap-3 cursor-pointer"
+              >
+                <div class="flex items-center gap-3 min-w-0">
+                  <div class="w-10 h-10 rounded-lg bg-emerald-500/15 border border-emerald-500/30 text-emerald-400 flex items-center justify-center shrink-0">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z" />
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 13a3 3 0 11-6 0 3 3 0 016 0z" />
+                    </svg>
+                  </div>
+                  <div class="min-w-0">
+                    <span class="block text-xs font-heading font-bold text-white">
+                      Upload or Drop Photo
+                    </span>
+                    <span class="block text-[11px] text-slate-400">
+                      JPG, PNG, or WebP · Max 12MB
+                    </span>
+                  </div>
+                </div>
+                <span class="text-xs font-medium text-emerald-300 bg-emerald-500/10 px-3 py-1.5 rounded-lg border border-emerald-500/25 shrink-0">
+                  Browse
+                </span>
+              </button>
+
+              <!-- Active Uploaded Photo Strip -->
+              <div id="photo-active-strip" class="hidden p-3 rounded-xl bg-slate-950/90 border border-emerald-500/35 space-y-3">
+                <div class="flex flex-wrap sm:flex-nowrap items-center justify-between gap-2">
+                  <div class="flex items-center gap-2.5 min-w-0 flex-1">
+                    <img id="photo-thumb-preview" src="" alt="Uploaded preview" class="w-10 h-10 rounded-lg object-cover border border-white/15 shrink-0" />
+                    <div class="min-w-0">
+                      <span id="photo-filename-label" class="block text-xs font-semibold text-white truncate">Photo loaded</span>
+                      <span class="block text-[11px] text-emerald-400">Cropped for flyer</span>
+                    </div>
+                  </div>
+                  <div class="flex items-center gap-1.5 shrink-0">
+                    <button
+                      type="button"
+                      onclick="document.getElementById('badge-photo-input').click()"
+                      class="text-[11px] sm:text-xs font-medium text-slate-200 hover:text-white px-2.5 py-1.5 rounded-lg bg-white/5 hover:bg-white/10 transition-colors cursor-pointer"
+                    >
+                      Change
+                    </button>
+                    <button
+                      type="button"
+                      onclick="removeBadgePhoto()"
+                      class="text-[11px] sm:text-xs font-medium text-red-400 hover:text-red-300 px-2.5 py-1.5 rounded-lg bg-red-500/10 hover:bg-red-500/20 transition-colors cursor-pointer"
+                      aria-label="Remove uploaded photo"
+                    >
+                      Remove
+                    </button>
+                  </div>
+                </div>
+
+                <!-- Re-Crop / Reposition Action -->
+                <div class="pt-2 border-t border-white/10 flex flex-wrap items-center justify-between gap-2">
+                  <span class="text-[11px] text-slate-400">Adjust framing or zoom</span>
+                  <button
+                    type="button"
+                    onclick="openCropModal()"
+                    class="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold rounded-lg bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-300 hover:text-white border border-emerald-500/35 transition-colors cursor-pointer whitespace-nowrap"
+                  >
+                    <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 2v14a2 2 0 002 2h14M18 22V8a2 2 0 00-2-2H2" />
+                    </svg>
+                    <span>Crop / Reposition</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+
+          </form>
+
+          <!-- Export & Seamless Share Actions -->
+          <div class="mt-6 pt-5 border-t border-white/10 space-y-2.5">
+            <!-- Primary Download CTA -->
+            <button
+              type="button"
+              id="download-badge-btn"
+              onpointerdown="prewarmExportOnIntent()"
+              onclick="downloadBuilderBadge()"
+              class="w-full min-h-[46px] inline-flex items-center justify-center gap-2 bg-gradient-to-r from-[#00E676] to-[#10B981] hover:brightness-105 active:scale-[0.99] text-slate-950 font-heading font-extrabold text-sm px-5 py-3 rounded-xl transition-all cursor-pointer shadow-lg shadow-emerald-950/40"
+            >
+              <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
+              </svg>
+              <span id="download-btn-label">Download Flyer (PNG)</span>
+            </button>
+
+            <!-- Native Share Badge Button (Shown automatically when device supports direct file sharing) -->
+            <button
+              type="button"
+              id="native-share-btn"
+              onpointerdown="prewarmExportOnIntent()"
+              onclick="shareViaNativeSheet()"
+              class="hidden w-full min-h-[44px] items-center justify-center gap-2 bg-purple-600/20 hover:bg-purple-600/30 text-purple-200 hover:text-white border border-purple-500/40 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition-colors cursor-pointer"
+            >
+              <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.368 2.684 3 3 0 00-5.368-2.684z" />
+              </svg>
+              <span>Share Badge</span>
+            </button>
+
+            <!-- Direct Social Links Row -->
+            <div class="grid grid-cols-1 min-[360px]:grid-cols-2 gap-2.5">
+              <a
+                id="share-whatsapp-link"
+                href="https://wa.me/"
+                target="_blank"
+                rel="noopener noreferrer"
+                onpointerdown="prewarmExportOnIntent()"
+                onclick="handleWhatsAppShare(event)"
+                class="min-h-[44px] inline-flex items-center justify-center gap-1.5 bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-300 hover:text-white border border-emerald-500/35 px-3 py-2 rounded-xl text-[11px] min-[390px]:text-xs font-semibold transition-colors cursor-pointer whitespace-nowrap"
+              >
+                <span>Share on WhatsApp</span>
+              </a>
+
+              <a
+                id="share-x-link"
+                href="https://x.com/intent/tweet"
+                target="_blank"
+                rel="noopener noreferrer"
+                onpointerdown="prewarmExportOnIntent()"
+                onclick="handleXShareClick()"
+                class="min-h-[44px] inline-flex items-center justify-center gap-1.5 bg-white/5 hover:bg-sky-500/15 text-slate-200 hover:text-sky-300 border border-white/10 hover:border-sky-500/35 px-3 py-2 rounded-xl text-[11px] min-[390px]:text-xs font-semibold transition-colors cursor-pointer whitespace-nowrap"
+              >
+                <svg class="w-3.5 h-3.5 fill-current shrink-0" viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" /></svg>
+                <span>Post on X</span>
+              </a>
+            </div>
+
+            <!-- Copy Ready-to-Post Caption Utility -->
+            <button
+              type="button"
+              id="copy-caption-btn"
+              onclick="copySocialCaption()"
+              class="w-full min-h-[40px] inline-flex items-center justify-center gap-2 bg-slate-900/90 hover:bg-slate-800 text-slate-300 hover:text-white border border-white/10 px-3 py-2 rounded-xl text-xs font-medium transition-colors cursor-pointer"
+            >
+              <svg class="w-3.5 h-3.5 shrink-0 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
+              </svg>
+              <span id="copy-caption-label">Copy Post Caption &amp; Trankets Link</span>
+            </button>
+
+            <!-- Helpful Inline Confirmation Helper after Share -->
+            <div id="share-helper-note" class="hidden p-3 rounded-xl bg-emerald-500/10 border border-emerald-500/30 text-xs text-emerald-200 leading-relaxed">
+              Your PNG flyer has been downloaded and the caption is copied to your clipboard—attach the image when posting!
+            </div>
+          </div>
+
+          <!-- Entry Notice -->
+          <div class="mt-5 pt-4 border-t border-white/10 text-xs text-slate-400 leading-relaxed">
+            This flyer is for social sharing. Official event admission tickets are issued free on
+            <a href="https://trankets.com/events/aws-re-invent" target="_blank" rel="noopener noreferrer" class="text-[#FF9900] hover:underline font-medium">Trankets</a>.
+          </div>
+        </section>
+
+      </div>
+    </div>
+  </main>
+
+  <!-- Quiet Footer -->
+  <footer class="relative z-10 border-t border-white/10 bg-slate-950/90 py-6 mt-auto">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-400 text-center sm:text-left">
+      <div>&copy; 2026 AWS Student Builder Group UNILORIN × KWASU</div>
+      <div class="flex flex-wrap items-center justify-center gap-x-5 gap-y-2">
+        <a href="/" class="hover:text-white transition-colors">Event Details</a>
+        <a href="https://trankets.com/events/aws-re-invent" target="_blank" rel="noopener noreferrer" class="hover:text-white transition-colors">Get Free Ticket</a>
+        <a href="https://x.com/AWSRE_INVENT" target="_blank" rel="noopener noreferrer" class="hover:text-white transition-colors">@AWSRE_INVENT</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Interactive Photo Cropper Modal -->
+  <div id="crop-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-slate-950/90 backdrop-blur-md overflow-y-auto" role="dialog" aria-modal="true" aria-labelledby="crop-modal-title">
+    <div class="glass-surface rounded-2xl max-w-md w-full p-4 sm:p-6 border border-white/15 shadow-2xl relative text-left my-auto max-h-[94dvh] overflow-y-auto">
+      <div class="flex items-start justify-between gap-3 mb-3">
+        <div>
+          <h3 id="crop-modal-title" class="font-heading text-lg font-extrabold text-white">
+            Crop Your Photo
+          </h3>
+          <p class="text-xs text-slate-400 mt-0.5">
+            Drag to position and zoom to frame your portrait for the flyer.
+          </p>
+        </div>
+        <button
+          type="button"
+          onclick="closeCropModal()"
+          class="text-slate-400 hover:text-white p-2 rounded-lg hover:bg-white/10 transition-colors shrink-0 cursor-pointer"
+          aria-label="Close crop dialog"
+        >
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- Interactive Canvas Viewport -->
+      <div
+        id="crop-stage"
+        class="relative w-full h-[260px] min-[380px]:h-[300px] sm:h-[330px] rounded-xl overflow-hidden bg-slate-950 border border-white/10 touch-none select-none cursor-grab active:cursor-grabbing"
+      >
+        <canvas id="crop-canvas" class="w-full h-full block"></canvas>
+
+        <!-- Exact Aspect-Ratio Cutout Guide Overlay -->
+        <div
+          id="crop-frame"
+          class="pointer-events-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 border-2 border-emerald-400 rounded-sm shadow-[0_0_0_9999px_rgba(11,17,32,0.72)]"
+        >
+          <!-- Rule-of-Thirds Guides -->
+          <div class="absolute inset-y-0 left-1/3 w-px bg-white/25"></div>
+          <div class="absolute inset-y-0 left-2/3 w-px bg-white/25"></div>
+          <div class="absolute inset-x-0 top-1/3 h-px bg-white/25"></div>
+          <div class="absolute inset-x-0 top-2/3 h-px bg-white/25"></div>
+        </div>
+      </div>
+
+      <!-- Zoom & Quick Adjustment Controls -->
+      <div class="mt-4 space-y-3">
+        <!-- Zoom Slider Row -->
+        <div class="flex items-center gap-2.5">
+          <button
+            type="button"
+            onclick="stepCropZoom(-0.15)"
+            class="min-w-[38px] min-h-[38px] rounded-lg bg-slate-900 hover:bg-slate-800 border border-white/10 text-slate-200 flex items-center justify-center transition-colors cursor-pointer"
+            aria-label="Zoom out"
+          >
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 12H4" />
+            </svg>
+          </button>
+
+          <input
+            type="range"
+            id="crop-zoom-slider"
+            min="1"
+            max="3.5"
+            step="0.01"
+            value="1"
+            oninput="setCropZoom(parseFloat(this.value))"
+            aria-label="Zoom level"
+            class="flex-1 accent-emerald-400 cursor-pointer h-2 bg-slate-800 rounded-lg"
+          />
+
+          <button
+            type="button"
+            onclick="stepCropZoom(0.15)"
+            class="min-w-[38px] min-h-[38px] rounded-lg bg-slate-900 hover:bg-slate-800 border border-white/10 text-slate-200 flex items-center justify-center transition-colors cursor-pointer"
+            aria-label="Zoom in"
+          >
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4" />
+            </svg>
+          </button>
+
+          <span id="crop-zoom-value" class="text-xs font-mono tabular-nums text-slate-300 w-10 text-right shrink-0">1.0x</span>
+        </div>
+
+        <!-- Rotate, Reset & Replace Row -->
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="flex items-center gap-1.5">
+            <button
+              type="button"
+              onclick="rotateCropImage()"
+              class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white/5 hover:bg-white/10 border border-white/10 text-xs font-medium text-slate-200 hover:text-white transition-colors cursor-pointer whitespace-nowrap"
+            >
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+              </svg>
+              <span>Rotate</span>
+            </button>
+            <button
+              type="button"
+              onclick="resetCropTransform()"
+              class="px-3 py-1.5 rounded-lg bg-white/5 hover:bg-white/10 border border-white/10 text-xs font-medium text-slate-300 hover:text-white transition-colors cursor-pointer whitespace-nowrap"
+            >
+              Reset
+            </button>
+          </div>
+          <button
+            type="button"
+            onclick="document.getElementById('badge-photo-input').click()"
+            class="px-3 py-1.5 rounded-lg bg-white/5 hover:bg-white/10 border border-white/10 text-xs font-medium text-emerald-300 hover:text-white transition-colors cursor-pointer whitespace-nowrap"
+          >
+            Choose Another
+          </button>
+        </div>
+
+        <!-- Modal Action Buttons -->
+        <div class="pt-2 border-t border-white/10 grid grid-cols-2 gap-2.5">
+          <button
+            type="button"
+            onclick="closeCropModal()"
+            class="min-h-[44px] px-4 py-2.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-xs sm:text-sm font-semibold text-slate-200 hover:text-white transition-colors cursor-pointer"
+          >
+            Cancel
+          </button>
+          <button
+            type="button"
+            onclick="applyPhotoCrop()"
+            class="min-h-[44px] px-4 py-2.5 rounded-xl bg-gradient-to-r from-[#00E676] to-[#10B981] hover:brightness-105 text-slate-950 font-heading font-extrabold text-xs sm:text-sm transition-all cursor-pointer shadow-lg shadow-emerald-950/40"
+          >
+            Apply Crop
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="hidden fixed bottom-4 left-4 right-4 sm:left-auto sm:bottom-5 sm:right-5 sm:max-w-sm z-50 px-4 py-3 rounded-xl bg-slate-900 border border-emerald-500/40 text-xs sm:text-sm font-medium text-white shadow-2xl text-center sm:text-left">
+    <span id="toast-message"></span>
+  </div>
+
+  <script>
+    // Exact geometry derived from /assets/aistudio/WA_1795277052735_80ac71a6.png (3752 x 4290)
+    const TEMPLATE_W = 3752;
+    const TEMPLATE_H = 4290;
+    const PHOTO_BOX = { x: 1182, y: 1567, w: 1403, h: 1382 };
+    const NAME_BOX  = { x: 1188, y: 3025, w: 1398, h: 221 };
+    const EXPORT_W  = 1500;
+    const EXPORT_H  = 1715;
+    const CROP_OUT_W = 1122;
+    const CROP_OUT_H = Math.round(CROP_OUT_W * (PHOTO_BOX.h / PHOTO_BOX.w));
+
+    let uploadedPhotoDataUrl = null;
+    let croppedPhotoCanvas = null;
+    let rawPhotoImg = null;
+    let rawPhotoName = 'Photo loaded';
+    let savedCrop = { zoom: 1, panX: 0, panY: 0, rotation: 0 };
+
+    // Working cropper state (staged until user clicks Apply Crop)
+    let pendingCropImg = null;
+    let pendingCropName = 'Photo loaded';
+    let cropZoom = 1;
+    let cropPanX = 0;
+    let cropPanY = 0;
+    let cropRotation = 0;
+    const activeCropPointers = new Map();
+    let lastPinchDist = null;
+
+    // Pre-composited offscreen base layer (template + photo) for <1ms name updates
+    const baseLayerCanvas = document.createElement('canvas');
+    baseLayerCanvas.width = EXPORT_W;
+    baseLayerCanvas.height = EXPORT_H;
+    const baseLayerCtx = baseLayerCanvas.getContext('2d');
+    let baseLayerDirty = true;
+    let baseLayerDrawn = false;
+
+    // Versioned export pipeline so share/download never serve a stale name
+    let stateVersion = 0;
+    let encodedVersion = -1;
+    let cachedBlob = null;
+    let cachedFile = null;
+    let cachedDataUrl = null;
+    let encodeTimer = null;
+    let encodeInFlight = null;
+    let nativeFileShareSupported = false;
+
+    const baseTemplateImg = new Image();
+    baseTemplateImg.crossOrigin = 'anonymous';
+    baseTemplateImg.src = '/assets/aistudio/WA_1795277052735_80ac71a6.png';
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      const text = document.getElementById('toast-message');
+      if (!toast || !text) return;
+      text.textContent = msg;
+      toast.classList.remove('hidden');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.add('hidden');
+      }, 3600);
+    }
+
+    async function copyTextSafely(text) {
+      try {
+        if (navigator.clipboard && window.isSecureContext) {
+          await navigator.clipboard.writeText(text);
+          return true;
+        }
+      } catch (e) {}
+
+      try {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed';
+        ta.style.left = '-9999px';
+        document.body.appendChild(ta);
+        ta.select();
+        const ok = document.execCommand('copy');
+        document.body.removeChild(ta);
+        return ok;
+      } catch (e) {
+        return false;
+      }
+    }
+
+    function getAttendeeName() {
+      return (document.getElementById('badge-name-input')?.value || '').trim() || 'Kwara Builder';
+    }
+
+    function getSafeFileName() {
+      const cleaned = getAttendeeName().replace(/[^a-zA-Z0-9_-]+/g, '_').replace(/^_+|_+$/g, '');
+      return `AWS-reInvent-Kwara-Badge-${cleaned || 'Kwara_Builder'}.png`;
+    }
+
+    function getWhatsAppCaption() {
+      return `🚀 *AWS re:Invent 2026 Watch & Build Party — Kwara State* ☁️\n\nI will be attending the AWS re:Invent Watch & Build Party at Ilorin Innovation Hub!\n\n📅 Saturday, 5th December, 2026\n📍 Ilorin Innovation Hub\n🤝 SBG KWASU × SBG UNILORIN\n\n🎟️ Get your free ticket on Trankets:\n👉 https://trankets.com/events/aws-re-invent\n\nCreate your badge: https://aws-reinvent-kwara.vercel.app/badge\n#AWSreInventKwara #SBGKwasu #SBGUnilorin #AWSreInvent`;
+    }
+
+    function getPlainSocialCaption() {
+      return `I will be attending the AWS re:Invent 2026 Kwara State Watch & Build Party! 🚀☁️\n\nCo-hosted by @awssbgunilorin & @awssbgkwasu at Ilorin Innovation Hub on Saturday, 5th December, 2026.\n\nClaim your free ticket:\n👉 https://trankets.com/events/aws-re-invent\n\n#AWSreInventKwara #SBGUnilorin #SBGKwasu #AWSreInvent`;
+    }
+
+    function updateShareLinks() {
+      const waLink = document.getElementById('share-whatsapp-link');
+      const xLink = document.getElementById('share-x-link');
+      if (waLink) {
+        waLink.href = `https://wa.me/?text=${encodeURIComponent(getWhatsAppCaption())}`;
+      }
+      if (xLink) {
+        xLink.href = `https://x.com/intent/tweet?text=${encodeURIComponent(getPlainSocialCaption())}`;
+      }
+    }
+
+    function fitPreviewNameFont() {
+      const box = document.getElementById('badge-name-box');
+      const span = document.getElementById('badge-display-name');
+      if (!box || !span) return;
+
+      const stage = document.getElementById('flyer-preview-stage');
+      const stageWidth = stage ? stage.clientWidth : 480;
+      const maxFontPx = Math.max(12, Math.round(stageWidth * 0.042));
+      const minFontPx = Math.max(9, Math.round(stageWidth * 0.022));
+
+      let size = maxFontPx;
+      span.style.fontSize = size + 'px';
+
+      const maxH = box.clientHeight - 4;
+      const maxW = box.clientWidth - 12;
+
+      while (size > minFontPx && (span.scrollHeight > maxH || span.scrollWidth > maxW)) {
+        size -= 1;
+        span.style.fontSize = size + 'px';
+      }
+    }
+
+    function scheduleExportCache(delayMs = 35) {
+      stateVersion += 1;
+      renderExportCanvasSync();
+      clearTimeout(encodeTimer);
+      if (delayMs <= 0) {
+        startExportEncode();
+        return;
+      }
+      encodeTimer = setTimeout(() => {
+        startExportEncode();
+      }, delayMs);
+    }
+
+    function prewarmExportOnIntent() {
+      if (encodedVersion === stateVersion && cachedFile && cachedDataUrl) return;
+      clearTimeout(encodeTimer);
+      renderExportCanvasSync();
+      startExportEncode();
+    }
+
+    function updateBadgePreview() {
+      const input = document.getElementById('badge-name-input');
+      const displayName = document.getElementById('badge-display-name');
+      const charCount = document.getElementById('name-char-count');
+      const rawVal = input ? input.value : '';
+      const trimmed = rawVal.trim() || 'Kwara Builder';
+
+      if (charCount) charCount.textContent = `${rawVal.length}/34`;
+      if (displayName) {
+        displayName.textContent = trimmed;
+        fitPreviewNameFont();
+      }
+      updateShareLinks();
+      scheduleExportCache(35);
+    }
+
+    function handlePreviewPhotoClick() {
+      if (rawPhotoImg) {
+        openCropModal(false);
+      } else {
+        document.getElementById('badge-photo-input')?.click();
+      }
+    }
+
+    function getRotatedImageDims(img, deg) {
+      const normalized = ((deg % 360) + 360) % 360;
+      if (normalized === 90 || normalized === 270) {
+        return { rotW: img.height, rotH: img.width };
+      }
+      return { rotW: img.width, rotH: img.height };
+    }
+
+    function getCropFrameRect(stageW, stageH) {
+      const pad = stageW < 340 ? 22 : 32;
+      const maxW = Math.max(120, stageW - pad * 2);
+      const maxH = Math.max(120, stageH - pad * 2);
+      const targetRatio = PHOTO_BOX.w / PHOTO_BOX.h;
+      let fw = maxW;
+      let fh = fw / targetRatio;
+      if (fh > maxH) {
+        fh = maxH;
+        fw = fh * targetRatio;
+      }
+      return {
+        fx: (stageW - fw) / 2,
+        fy: (stageH - fh) / 2,
+        fw,
+        fh,
+      };
+    }
+
+    function getMaxNormPan(fw, fh) {
+      if (!pendingCropImg) return { maxX: 0, maxY: 0 };
+      const { rotW, rotH } = getRotatedImageDims(pendingCropImg, cropRotation);
+      const baseScale = Math.max(fw / rotW, fh / rotH);
+      const drawW = rotW * baseScale * cropZoom;
+      const drawH = rotH * baseScale * cropZoom;
+      return {
+        maxX: Math.max(0, (drawW - fw) / (2 * fw)),
+        maxY: Math.max(0, (drawH - fh) / (2 * fh)),
+      };
+    }
+
+    function clampCropPan(fw, fh) {
+      const { maxX, maxY } = getMaxNormPan(fw, fh);
+      cropPanX = Math.max(-maxX, Math.min(maxX, cropPanX));
+      cropPanY = Math.max(-maxY, Math.min(maxY, cropPanY));
+    }
+
+    function resetCropTransform() {
+      cropZoom = 1;
+      cropRotation = 0;
+      cropPanX = 0;
+      const { maxY } = getMaxNormPan(PHOTO_BOX.w, PHOTO_BOX.h);
+      // Bias slightly upward so faces in vertical portraits start well-framed
+      cropPanY = maxY * 0.72;
+      const slider = document.getElementById('crop-zoom-slider');
+      const zoomLabel = document.getElementById('crop-zoom-value');
+      if (slider) slider.value = '1';
+      if (zoomLabel) zoomLabel.textContent = '1.0x';
+      drawCropCanvas();
+    }
+
+    function setCropZoom(newZoom) {
+      cropZoom = Math.max(1, Math.min(3.5, newZoom));
+      const slider = document.getElementById('crop-zoom-slider');
+      const zoomLabel = document.getElementById('crop-zoom-value');
+      if (slider) slider.value = String(cropZoom);
+      if (zoomLabel) zoomLabel.textContent = `${cropZoom.toFixed(1)}x`;
+      drawCropCanvas();
+    }
+
+    function stepCropZoom(delta) {
+      setCropZoom(cropZoom + delta);
+    }
+
+    function rotateCropImage() {
+      cropRotation = (cropRotation + 90) % 360;
+      cropPanX = 0;
+      cropPanY = 0;
+      drawCropCanvas();
+    }
+
+    function drawCropCanvas() {
+      const stage = document.getElementById('crop-stage');
+      const canvas = document.getElementById('crop-canvas');
+      const frameEl = document.getElementById('crop-frame');
+      if (!stage || !canvas || !frameEl || !pendingCropImg) return;
+
+      const stageW = stage.clientWidth;
+      const stageH = stage.clientHeight;
+      if (!stageW || !stageH) return;
+
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      if (canvas.width !== Math.round(stageW * dpr) || canvas.height !== Math.round(stageH * dpr)) {
+        canvas.width = Math.round(stageW * dpr);
+        canvas.height = Math.round(stageH * dpr);
+      }
+
+      const { fx, fy, fw, fh } = getCropFrameRect(stageW, stageH);
+      frameEl.style.width = `${fw}px`;
+      frameEl.style.height = `${fh}px`;
+
+      clampCropPan(fw, fh);
+
+      const { rotW, rotH } = getRotatedImageDims(pendingCropImg, cropRotation);
+      const baseScale = Math.max(fw / rotW, fh / rotH);
+      const drawScale = baseScale * cropZoom;
+
+      const ctx = canvas.getContext('2d');
+      if (!ctx) return;
+      ctx.save();
+      ctx.scale(dpr, dpr);
+      ctx.clearRect(0, 0, stageW, stageH);
+      ctx.fillStyle = '#090D16';
+      ctx.fillRect(0, 0, stageW, stageH);
+
+      const cx = fx + fw / 2 + cropPanX * fw;
+      const cy = fy + fh / 2 + cropPanY * fh;
+
+      ctx.translate(cx, cy);
+      ctx.rotate((cropRotation * Math.PI) / 180);
+      ctx.scale(drawScale, drawScale);
+      ctx.imageSmoothingEnabled = true;
+      ctx.imageSmoothingQuality = 'high';
+      ctx.drawImage(pendingCropImg, -pendingCropImg.width / 2, -pendingCropImg.height / 2);
+      ctx.restore();
+    }
+
+    function openCropModal(fromUpload = false) {
+      if (!fromUpload) {
+        if (!rawPhotoImg) return;
+        pendingCropImg = rawPhotoImg;
+        pendingCropName = rawPhotoName;
+        cropZoom = savedCrop.zoom;
+        cropPanX = savedCrop.panX;
+        cropPanY = savedCrop.panY;
+        cropRotation = savedCrop.rotation;
+      } else if (!pendingCropImg) {
+        return;
+      }
+
+      const modal = document.getElementById('crop-modal');
+      if (!modal) return;
+      modal.classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+      const slider = document.getElementById('crop-zoom-slider');
+      const zoomLabel = document.getElementById('crop-zoom-value');
+      if (slider) slider.value = String(cropZoom);
+      if (zoomLabel) zoomLabel.textContent = `${cropZoom.toFixed(1)}x`;
+      requestAnimationFrame(() => drawCropCanvas());
+    }
+
+    function closeCropModal() {
+      const modal = document.getElementById('crop-modal');
+      if (modal) modal.classList.add('hidden');
+      document.body.style.overflow = '';
+      pendingCropImg = null;
+      pendingCropName = 'Photo loaded';
+      activeCropPointers.clear();
+      lastPinchDist = null;
+      const fileInput = document.getElementById('badge-photo-input');
+      if (fileInput) fileInput.value = '';
+    }
+
+    function applyPhotoCrop() {
+      if (!pendingCropImg) return;
+      const outCanvas = document.createElement('canvas');
+      outCanvas.width = CROP_OUT_W;
+      outCanvas.height = CROP_OUT_H;
+      const ctx = outCanvas.getContext('2d');
+      if (!ctx) return;
+
+      clampCropPan(CROP_OUT_W, CROP_OUT_H);
+      const { rotW, rotH } = getRotatedImageDims(pendingCropImg, cropRotation);
+      const baseScale = Math.max(CROP_OUT_W / rotW, CROP_OUT_H / rotH);
+      const drawScale = baseScale * cropZoom;
+
+      ctx.save();
+      ctx.translate(CROP_OUT_W / 2 + cropPanX * CROP_OUT_W, CROP_OUT_H / 2 + cropPanY * CROP_OUT_H);
+      ctx.rotate((cropRotation * Math.PI) / 180);
+      ctx.scale(drawScale, drawScale);
+      ctx.imageSmoothingEnabled = true;
+      ctx.imageSmoothingQuality = 'high';
+      ctx.drawImage(pendingCropImg, -pendingCropImg.width / 2, -pendingCropImg.height / 2);
+      ctx.restore();
+
+      rawPhotoImg = pendingCropImg;
+      rawPhotoName = pendingCropName;
+      savedCrop = {
+        zoom: cropZoom,
+        panX: cropPanX,
+        panY: cropPanY,
+        rotation: cropRotation,
+      };
+      croppedPhotoCanvas = outCanvas;
+      uploadedPhotoDataUrl = outCanvas.toDataURL('image/png');
+
+      const previewImg = document.getElementById('badge-display-photo');
+      const placeholder = document.getElementById('badge-photo-placeholder');
+      if (previewImg && placeholder) {
+        previewImg.src = uploadedPhotoDataUrl;
+        previewImg.classList.remove('hidden');
+        placeholder.classList.add('hidden');
+      }
+
+      const thumbImg = document.getElementById('photo-thumb-preview');
+      const filenameLabel = document.getElementById('photo-filename-label');
+      const activeStrip = document.getElementById('photo-active-strip');
+      const uploadBtn = document.getElementById('photo-upload-btn');
+
+      if (thumbImg) thumbImg.src = uploadedPhotoDataUrl;
+      if (filenameLabel) {
+        filenameLabel.textContent = rawPhotoName.length > 24 ? rawPhotoName.slice(0, 21) + '...' : rawPhotoName;
+      }
+      if (activeStrip) activeStrip.classList.remove('hidden');
+      if (uploadBtn) uploadBtn.classList.add('hidden');
+
+      closeCropModal();
+      baseLayerDirty = true;
+      scheduleExportCache(0);
+      showToast('Cropped photo applied to your flyer!');
+    }
+
+    function initCropStageInteractions() {
+      const stage = document.getElementById('crop-stage');
+      if (!stage) return;
+
+      stage.addEventListener('pointerdown', (e) => {
+        if (!pendingCropImg) return;
+        stage.setPointerCapture(e.pointerId);
+        activeCropPointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+        if (activeCropPointers.size === 2) {
+          const pts = Array.from(activeCropPointers.values());
+          lastPinchDist = Math.hypot(pts[0].x - pts[1].x, pts[0].y - pts[1].y);
+        }
+      });
+
+      stage.addEventListener('pointermove', (e) => {
+        if (!activeCropPointers.has(e.pointerId) || !pendingCropImg) return;
+        const prev = activeCropPointers.get(e.pointerId);
+        activeCropPointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+
+        const { fw, fh } = getCropFrameRect(stage.clientWidth, stage.clientHeight);
+        if (activeCropPointers.size === 1) {
+          const dx = e.clientX - prev.x;
+          const dy = e.clientY - prev.y;
+          cropPanX += dx / fw;
+          cropPanY += dy / fh;
+          drawCropCanvas();
+        } else if (activeCropPointers.size === 2) {
+          const pts = Array.from(activeCropPointers.values());
+          const dist = Math.hypot(pts[0].x - pts[1].x, pts[0].y - pts[1].y);
+          if (lastPinchDist && dist > 0) {
+            setCropZoom(cropZoom * (dist / lastPinchDist));
+          }
+          lastPinchDist = dist;
+        }
+      });
+
+      const releasePointer = (e) => {
+        activeCropPointers.delete(e.pointerId);
+        if (activeCropPointers.size < 2) {
+          lastPinchDist = null;
+        }
+      };
+      stage.addEventListener('pointerup', releasePointer);
+      stage.addEventListener('pointercancel', releasePointer);
+
+      stage.addEventListener('wheel', (e) => {
+        if (!pendingCropImg) return;
+        e.preventDefault();
+        const factor = e.deltaY < 0 ? 1.08 : 0.92;
+        setCropZoom(cropZoom * factor);
+      }, { passive: false });
+
+      window.addEventListener('resize', () => {
+        const modal = document.getElementById('crop-modal');
+        if (modal && !modal.classList.contains('hidden')) {
+          drawCropCanvas();
+        }
+      });
+    }
+
+    function processPhotoFile(file) {
+      if (!file) return;
+      if (!file.type.startsWith('image/')) {
+        showToast('Please select a valid image file (PNG, JPG, or WebP).');
+        return;
+      }
+      if (file.size > 12 * 1024 * 1024) {
+        showToast('Image file is too large (maximum 12MB).');
+        return;
+      }
+
+      const reader = new FileReader();
+      reader.onload = function (e) {
+        const dataUrl = e.target.result;
+        const img = new Image();
+        img.onload = function () {
+          pendingCropImg = img;
+          pendingCropName = file.name || 'Photo';
+          resetCropTransform();
+          openCropModal(true);
+        };
+        img.onerror = function () {
+          showToast('Could not read that image. Please try another photo.');
+        };
+        img.src = dataUrl;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function handleBadgePhotoUpload(event) {
+      const file = event.target.files && event.target.files[0];
+      processPhotoFile(file);
+      event.target.value = '';
+    }
+
+    function handleDragOver(event) {
+      event.preventDefault();
+      event.currentTarget.classList.add('ring-2', 'ring-emerald-400');
+    }
+
+    function handleDragLeave(event) {
+      event.currentTarget.classList.remove('ring-2', 'ring-emerald-400');
+    }
+
+    function handleFileDrop(event) {
+      event.preventDefault();
+      event.currentTarget.classList.remove('ring-2', 'ring-emerald-400');
+      const file = event.dataTransfer && event.dataTransfer.files && event.dataTransfer.files[0];
+      if (file) processPhotoFile(file);
+    }
+
+    function removeBadgePhoto() {
+      uploadedPhotoDataUrl = null;
+      croppedPhotoCanvas = null;
+      rawPhotoImg = null;
+      rawPhotoName = 'Photo loaded';
+      savedCrop = { zoom: 1, panX: 0, panY: 0, rotation: 0 };
+      pendingCropImg = null;
+      pendingCropName = 'Photo loaded';
+      cropZoom = 1;
+      cropPanX = 0;
+      cropPanY = 0;
+      cropRotation = 0;
+
+      const fileInput = document.getElementById('badge-photo-input');
+      if (fileInput) fileInput.value = '';
+
+      const previewImg = document.getElementById('badge-display-photo');
+      const placeholder = document.getElementById('badge-photo-placeholder');
+      if (previewImg && placeholder) {
+        previewImg.src = '';
+        previewImg.classList.add('hidden');
+        placeholder.classList.remove('hidden');
+      }
+
+      const activeStrip = document.getElementById('photo-active-strip');
+      const uploadBtn = document.getElementById('photo-upload-btn');
+      if (activeStrip) activeStrip.classList.add('hidden');
+      if (uploadBtn) uploadBtn.classList.remove('hidden');
+
+      baseLayerDirty = true;
+      scheduleExportCache(0);
+      showToast('Photo removed.');
+    }
+
+    function resetBadgeForm() {
+      const input = document.getElementById('badge-name-input');
+      if (input) input.value = 'Kwara Builder';
+      removeBadgePhoto();
+      updateBadgePreview();
+      const helper = document.getElementById('share-helper-note');
+      if (helper) helper.classList.add('hidden');
+      showToast('Badge reset to default.');
+    }
+
+    function rebuildBaseLayerSync(exportCtx) {
+      if (!baseLayerCtx) return;
+      const scaleX = EXPORT_W / TEMPLATE_W;
+      const scaleY = EXPORT_H / TEMPLATE_H;
+
+      baseLayerCtx.clearRect(0, 0, EXPORT_W, EXPORT_H);
+      if (baseTemplateImg.complete && baseTemplateImg.naturalWidth > 0) {
+        baseLayerCtx.drawImage(baseTemplateImg, 0, 0, EXPORT_W, EXPORT_H);
+      } else {
+        baseLayerCtx.fillStyle = '#11161F';
+        baseLayerCtx.fillRect(0, 0, EXPORT_W, EXPORT_H);
+      }
+
+      if (croppedPhotoCanvas && croppedPhotoCanvas.width > 0 && croppedPhotoCanvas.height > 0) {
+        const sqX = Math.round(PHOTO_BOX.x * scaleX);
+        const sqY = Math.round(PHOTO_BOX.y * scaleY);
+        const sqW = Math.round(PHOTO_BOX.w * scaleX);
+        const sqH = Math.round(PHOTO_BOX.h * scaleY);
+
+        baseLayerCtx.save();
+        baseLayerCtx.beginPath();
+        baseLayerCtx.rect(sqX, sqY, sqW, sqH);
+        baseLayerCtx.clip();
+        baseLayerCtx.drawImage(croppedPhotoCanvas, sqX, sqY, sqW, sqH);
+        baseLayerCtx.restore();
+      }
+
+      if (exportCtx) {
+        exportCtx.clearRect(0, 0, EXPORT_W, EXPORT_H);
+        exportCtx.drawImage(baseLayerCanvas, 0, 0);
+      }
+      baseLayerDirty = false;
+      baseLayerDrawn = true;
+    }
+
+    function renderExportCanvasSync() {
+      const canvas = document.getElementById('badge-export-canvas');
+      if (!canvas) return false;
+      const ctx = canvas.getContext('2d');
+      if (!ctx) return false;
+
+      const scaleX = EXPORT_W / TEMPLATE_W;
+      const scaleY = EXPORT_H / TEMPLATE_H;
+      const barX = NAME_BOX.x * scaleX;
+      const barY = NAME_BOX.y * scaleY;
+      const barW = NAME_BOX.w * scaleX;
+      const barH = NAME_BOX.h * scaleY;
+
+      if (baseLayerDirty || !baseLayerDrawn) {
+        rebuildBaseLayerSync(ctx);
+      } else {
+        // Restore only the name banner strip from pre-composited base layer (<0.5ms)
+        const pad = 10;
+        const rx = Math.max(0, Math.floor(barX - pad));
+        const ry = Math.max(0, Math.floor(barY - pad));
+        const rw = Math.min(EXPORT_W - rx, Math.ceil(barW + pad * 2));
+        const rh = Math.min(EXPORT_H - ry, Math.ceil(barH + pad * 2));
+        ctx.drawImage(baseLayerCanvas, rx, ry, rw, rh, rx, ry, rw, rh);
+      }
+
+      const name = getAttendeeName();
+      const centerX = barX + barW / 2;
+      const centerY = barY + barH / 2;
+      const maxTextW = barW - 36;
+
+      let fontSize = 54;
+      ctx.font = `800 ${fontSize}px "Plus Jakarta Sans", sans-serif`;
+      while (ctx.measureText(name).width > maxTextW && fontSize > 30) {
+        fontSize -= 2;
+        ctx.font = `800 ${fontSize}px "Plus Jakarta Sans", sans-serif`;
+      }
+
+      ctx.save();
+      ctx.fillStyle = '#FFFFFF';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.shadowColor = 'rgba(0, 0, 0, 0.38)';
+      ctx.shadowBlur = 8;
+      ctx.shadowOffsetY = 2;
+
+      if (ctx.measureText(name).width > maxTextW && name.includes(' ')) {
+        const words = name.split(/\s+/);
+        const mid = Math.ceil(words.length / 2);
+        const line1 = words.slice(0, mid).join(' ');
+        const line2 = words.slice(mid).join(' ');
+
+        let wrapSize = 32;
+        ctx.font = `800 ${wrapSize}px "Plus Jakarta Sans", sans-serif`;
+        while ((ctx.measureText(line1).width > maxTextW || ctx.measureText(line2).width > maxTextW) && wrapSize > 20) {
+          wrapSize -= 2;
+          ctx.font = `800 ${wrapSize}px "Plus Jakarta Sans", sans-serif`;
+        }
+        const lineGap = wrapSize * 1.12;
+        ctx.fillText(line1, centerX, centerY - lineGap / 2 + 1);
+        ctx.fillText(line2, centerX, centerY + lineGap / 2 + 1);
+      } else {
+        ctx.fillText(name, centerX, centerY + 2);
+      }
+      ctx.restore();
+      return true;
+    }
+
+    function startExportEncode() {
+      if (encodeInFlight) return encodeInFlight;
+
+      const canvas = document.getElementById('badge-export-canvas');
+      if (!canvas) return Promise.resolve(null);
+
+      // Draw current state synchronously right before encoding
+      renderExportCanvasSync();
+      const targetVersion = stateVersion;
+      const targetFileName = getSafeFileName();
+
+      encodeInFlight = new Promise((resolve) => {
+        canvas.toBlob((blob) => {
+          encodeInFlight = null;
+
+          if (blob && targetVersion === stateVersion) {
+            const oldUrl = cachedDataUrl;
+            cachedBlob = blob;
+            cachedFile = new File([blob], targetFileName, { type: 'image/png' });
+            cachedDataUrl = URL.createObjectURL(blob);
+            encodedVersion = targetVersion;
+            updateNativeShareVisibility();
+            if (oldUrl) {
+              setTimeout(() => {
+                try { URL.revokeObjectURL(oldUrl); } catch (e) {}
+              }, 3000);
+            }
+            resolve(cachedFile);
+            return;
+          }
+
+          // User edited name/photo while toBlob was encoding: immediately encode latest state
+          if (targetVersion !== stateVersion) {
+            startExportEncode().then(resolve);
+            return;
+          }
+
+          resolve(null);
+        }, 'image/png');
+      });
+
+      return encodeInFlight;
+    }
+
+    async function ensureLatestExport() {
+      renderExportCanvasSync();
+      while (encodedVersion !== stateVersion || !cachedFile || !cachedDataUrl) {
+        const res = await startExportEncode();
+        if (!res && encodedVersion !== stateVersion) continue;
+        if (!res) break;
+      }
+      return encodedVersion === stateVersion ? cachedFile : null;
+    }
+
+    function detectNativeFileShareSupport() {
+      try {
+        if (!navigator.canShare) return false;
+        const probeFile = new File([''], 'probe.png', { type: 'image/png' });
+        return Boolean(navigator.canShare({ files: [probeFile] }));
+      } catch (e) {
+        return false;
+      }
+    }
+
+    function updateNativeShareVisibility() {
+      const nativeBtn = document.getElementById('native-share-btn');
+      if (!nativeBtn) return;
+      if (!nativeFileShareSupported && cachedFile) {
+        try {
+          nativeFileShareSupported = Boolean(navigator.canShare && navigator.canShare({ files: [cachedFile] }));
+        } catch (e) {}
+      }
+      if (nativeFileShareSupported) {
+        nativeBtn.classList.remove('hidden');
+        nativeBtn.classList.add('inline-flex');
+      }
+    }
+
+    function triggerFileDownload(hrefUrl, fileName) {
+      const link = document.createElement('a');
+      link.download = fileName;
+      link.href = hrefUrl;
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+    }
+
+    async function downloadBuilderBadge() {
+      const btn = document.getElementById('download-badge-btn');
+      const label = document.getElementById('download-btn-label');
+      if (btn) btn.disabled = true;
+
+      try {
+        if (encodedVersion !== stateVersion || !cachedDataUrl) {
+          await ensureLatestExport();
+        }
+        if (encodedVersion === stateVersion && cachedDataUrl) {
+          triggerFileDownload(cachedDataUrl, getSafeFileName());
+        } else {
+          renderExportCanvasSync();
+          const canvas = document.getElementById('badge-export-canvas');
+          if (canvas) {
+            triggerFileDownload(canvas.toDataURL('image/png'), getSafeFileName());
+          }
+        }
+
+        if (label) {
+          label.textContent = 'Downloaded! Ready to Post';
+          setTimeout(() => { label.textContent = 'Download Flyer (PNG)'; }, 2600);
+        }
+        showToast(uploadedPhotoDataUrl ? 'Flyer PNG saved to your device!' : 'Flyer PNG saved! Tip: upload your photo anytime.');
+      } catch (err) {
+        showToast('Could not export image automatically—please screenshot the preview.');
+      } finally {
+        if (btn) btn.disabled = false;
+      }
+    }
+
+    async function shareViaNativeSheet() {
+      let fileToShare = (encodedVersion === stateVersion && cachedFile) ? cachedFile : null;
+      if (!fileToShare) {
+        fileToShare = await ensureLatestExport();
+      }
+      if (!fileToShare) {
+        showToast('Preparing your latest badge—tap Share Badge again.');
+        return;
+      }
+
+      if (navigator.canShare && navigator.canShare({ files: [fileToShare] })) {
+        try {
+          await navigator.share({
+            files: [fileToShare],
+            title: 'AWS re:Invent 2026 Kwara State — Attendance Badge',
+            text: getPlainSocialCaption(),
+          });
+          showToast('Flyer shared!');
+        } catch (err) {
+          if (err && err.name === 'AbortError') return;
+          if (err && err.name === 'NotAllowedError') {
+            showToast('Flyer synced with your latest edits—tap Share Badge again.');
+            return;
+          }
+          downloadBuilderBadge();
+        }
+      }
+    }
+
+    function handleWhatsAppShare(event) {
+      updateShareLinks();
+      const canShareFiles = nativeFileShareSupported || Boolean(cachedFile && navigator.canShare && navigator.canShare({ files: [cachedFile] }));
+
+      if (canShareFiles) {
+        event.preventDefault();
+        const shareCaption = getWhatsAppCaption();
+
+        const runShare = (fileObj) => {
+          navigator.share({
+            files: [fileObj],
+            title: 'AWS re:Invent 2026 Kwara State — Attendance Badge',
+            text: shareCaption,
+          }).then(() => {
+            showToast('Shared flyer to WhatsApp!');
+          }).catch((err) => {
+            if (err && err.name === 'AbortError') return;
+            if (err && err.name === 'NotAllowedError') {
+              showToast('Flyer updated—tap Share on WhatsApp once more.');
+              return;
+            }
+            if (encodedVersion === stateVersion && cachedDataUrl) {
+              triggerFileDownload(cachedDataUrl, getSafeFileName());
+            }
+            copyTextSafely(shareCaption);
+            const helper = document.getElementById('share-helper-note');
+            if (helper) helper.classList.remove('hidden');
+          });
+        };
+
+        if (encodedVersion === stateVersion && cachedFile) {
+          runShare(cachedFile);
+        } else {
+          ensureLatestExport().then((freshFile) => {
+            if (freshFile) runShare(freshFile);
+          });
+        }
+        return;
+      }
+
+      // Desktop / non-file-share fallback: open wa.me cleanly while saving the latest PNG & copying caption
+      copyTextSafely(getWhatsAppCaption());
+      if (encodedVersion === stateVersion && cachedDataUrl) {
+        triggerFileDownload(cachedDataUrl, getSafeFileName());
+      } else {
+        ensureLatestExport().then(() => {
+          if (cachedDataUrl) triggerFileDownload(cachedDataUrl, getSafeFileName());
+        });
+      }
+      const helper = document.getElementById('share-helper-note');
+      if (helper) helper.classList.remove('hidden');
+      showToast('PNG saved & caption copied—attach your flyer in WhatsApp!');
+    }
+
+    function handleXShareClick() {
+      updateShareLinks();
+      copyTextSafely(getPlainSocialCaption());
+      if (encodedVersion === stateVersion && cachedDataUrl) {
+        triggerFileDownload(cachedDataUrl, getSafeFileName());
+      } else {
+        ensureLatestExport().then(() => {
+          if (cachedDataUrl) triggerFileDownload(cachedDataUrl, getSafeFileName());
+        });
+      }
+      const helper = document.getElementById('share-helper-note');
+      if (helper) helper.classList.remove('hidden');
+      showToast('Opening X with your caption—attach your saved PNG!');
+    }
+
+    async function copySocialCaption() {
+      const ok = await copyTextSafely(getPlainSocialCaption());
+      const label = document.getElementById('copy-caption-label');
+      if (ok) {
+        if (label) {
+          label.textContent = 'Caption & Link Copied!';
+          setTimeout(() => { label.textContent = 'Copy Post Caption & Trankets Link'; }, 2500);
+        }
+        showToast('Caption and Trankets link copied!');
+      } else {
+        showToast('Copy failed—select and copy manually.');
+      }
+    }
+
+    // Support optional ?name= prefill from links
+    (function initFromQuery() {
+      try {
+        const params = new URLSearchParams(window.location.search);
+        const qName = params.get('name');
+        const input = document.getElementById('badge-name-input');
+        if (qName && input) {
+          input.value = qName.slice(0, 34);
+        }
+      } catch (e) {}
+    })();
+
+    window.addEventListener('resize', fitPreviewNameFont);
+    if (typeof ResizeObserver !== 'undefined') {
+      const stageEl = document.getElementById('flyer-preview-stage');
+      if (stageEl) {
+        new ResizeObserver(() => fitPreviewNameFont()).observe(stageEl);
+      }
+    }
+    window.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeCropModal();
+    });
+    const cropModalEl = document.getElementById('crop-modal');
+    if (cropModalEl) {
+      cropModalEl.addEventListener('click', (e) => {
+        if (e.target === cropModalEl) closeCropModal();
+      });
+    }
+    initCropStageInteractions();
+
+    nativeFileShareSupported = detectNativeFileShareSupport();
+    updateNativeShareVisibility();
+
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(() => {
+        fitPreviewNameFont();
+        scheduleExportCache(0);
+      });
+    }
+    updateBadgePreview();
+    baseTemplateImg.addEventListener('load', () => {
+      baseLayerDirty = true;
+      scheduleExportCache(0);
+    });
+  </script>
+</body>
+</html>

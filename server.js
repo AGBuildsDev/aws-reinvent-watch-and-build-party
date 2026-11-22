@@ -13,6 +13,11 @@ app.get('/health', (req, res) => {
   res.status(200).send('OK');
 });
 
+// Dedicated Builder Badge Generator page
+app.get(['/badge', '/badge/', '/badge.html'], (req, res) => {
+  res.sendFile(path.join(__dirname, 'dist', 'badge.html'));
+});
+
 // Serve compiled static files
 app.use(express.static(path.join(__dirname, 'dist')));
 

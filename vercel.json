@@ -3,7 +3,15 @@
   "outputDirectory": "dist",
   "rewrites": [
     {
-      "source": "/(.*)",
+      "source": "/badge",
+      "destination": "/badge.html"
+    },
+    {
+      "source": "/badge/",
+      "destination": "/badge.html"
+    },
+    {
+      "source": "/((?!badge\\.html|assets/|favicon\\.svg|og-preview\\.jpg|robots\\.txt|sitemap\\.xml).*)",
       "destination": "/index.html"
     }
   ]

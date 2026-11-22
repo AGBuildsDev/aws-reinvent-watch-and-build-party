@@ -5,10 +5,32 @@ import {defineConfig} from 'vite';
 
 export default defineConfig(() => {
   return {
-    plugins: [react(), tailwindcss()],
+    plugins: [
+      react(),
+      tailwindcss(),
+      {
+        name: 'badge-route-rewrite',
+        configureServer(server) {
+          server.middlewares.use((req, _res, next) => {
+            if (req.url === '/badge' || req.url === '/badge/') {
+              req.url = '/badge.html';
+            }
+            next();
+          });
+        },
+      },
+    ],
     resolve: {
       alias: {
         '@': path.resolve('.'),
+      },
+    },
+    build: {
+      rollupOptions: {
+        input: {
+          main: path.resolve('index.html'),
+          badge: path.resolve('badge.html'),
+        },
       },
     },
     server: {
