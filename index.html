@@ -2236,16 +2236,13 @@
 
     // 7. Seamless Share Event Link (Native Share on Mobile + Clean Share Dialog Fallback)
     function getShareEventUrl() {
-      if (window.location.hostname.includes('localhost') || window.location.hostname.includes('run.app')) {
-        return 'https://aws-reinvent-kwara.vercel.app/';
-      }
-      return window.location.origin + '/';
+      return 'https://bit.ly/reinvent-kwara-2026';
     }
 
     function openShareModal() {
       const url = getShareEventUrl();
-      const inviteText = `Join UNILORIN × KWASU student builders at Ilorin Innovation Hub for AWS re:Invent 2026 Kwara Watch & Build Party! Thursday, 3rd Dec 2026.\n\nEvent info: ${url}\nFree ticket: https://trankets.com/events/aws-re-invent`;
-      const xText = `Join UNILORIN × KWASU student builders at Ilorin Innovation Hub for the AWS re:Invent 2026 Kwara Watch & Build Party! 🚀☁️\n\nDetails: ${url}\nFree ticket: https://trankets.com/events/aws-re-invent\n#AWSreInventKwara #SBGUnilorin #SBGKwasu`;
+      const inviteText = `Join UNILORIN × KWASU student builders at Ilorin Innovation Hub for AWS re:Invent 2026 Kwara Watch & Build Party! Thursday, 3rd Dec 2026.\n\nEvent info: ${url}\nCreate your badge: https://bit.ly/reinventbadge\nFree ticket: https://trankets.com/events/aws-re-invent`;
+      const xText = `Join UNILORIN × KWASU student builders at Ilorin Innovation Hub for the AWS re:Invent 2026 Kwara Watch & Build Party! 🚀☁️\n\nDetails: ${url}\nBadge: https://bit.ly/reinventbadge\n#AWSreInventKwara #SBGUnilorin #SBGKwasu`;
 
       const wa = document.getElementById('modal-share-wa');
       const x = document.getElementById('modal-share-x');
@@ -2305,7 +2302,7 @@
     // 8. Add to Calendar Functionality (Thursday, 3rd December, 2026) via anchor click (no window.open)
     function addToCalendarModal() {
       const title = encodeURIComponent("AWS re:Invent 2026 Watch & Build Party (UNILORIN × KWASU)");
-      const details = encodeURIComponent("AWS re:Invent 2026 Kwara State Watch & Build Party at Ilorin Innovation Hub.\nCo-hosted by AWS Student Builder Group UNILORIN and KWASU.\nRegister on Trankets: https://trankets.com/events/aws-re-invent\nAWS Builder Center: https://builder.aws.com/connect/event/de8a8b6e-f30b-35b9-8284-59eb39b7088b");
+      const details = encodeURIComponent("AWS re:Invent 2026 Kwara State Watch & Build Party at Ilorin Innovation Hub.\nCo-hosted by AWS Student Builder Group UNILORIN and KWASU.\nEvent site: https://bit.ly/reinvent-kwara-2026\nCreate your badge: https://bit.ly/reinventbadge\nRegister on Trankets: https://trankets.com/events/aws-re-invent\nAWS Builder Center: https://builder.aws.com/connect/event/de8a8b6e-f30b-35b9-8284-59eb39b7088b");
       const location = encodeURIComponent("Ilorin Innovation Hub, Ahmadu Bello Way / Tanke Road, Ilorin, Kwara State, Nigeria");
       const googleCalUrl = `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${title}&dates=20261203T080000Z/20261203T160000Z&details=${details}&location=${location}`;
 
