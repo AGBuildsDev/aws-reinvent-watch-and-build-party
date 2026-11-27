@@ -18,6 +18,11 @@ app.get(['/badge', '/badge/', '/badge.html'], (req, res) => {
   res.sendFile(path.join(__dirname, 'dist', 'badge.html'));
 });
 
+// Dedicated Organizer Badge Gallery page
+app.get(['/admin', '/admin/', '/admin.html'], (req, res) => {
+  res.sendFile(path.join(__dirname, 'dist', 'admin.html'));
+});
+
 // Serve compiled static files
 app.use(express.static(path.join(__dirname, 'dist')));
 

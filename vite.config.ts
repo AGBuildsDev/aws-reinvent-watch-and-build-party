@@ -14,6 +14,8 @@ export default defineConfig(() => {
           server.middlewares.use((req, _res, next) => {
             if (req.url === '/badge' || req.url === '/badge/') {
               req.url = '/badge.html';
+            } else if (req.url === '/admin' || req.url === '/admin/') {
+              req.url = '/admin.html';
             }
             next();
           });
@@ -30,6 +32,7 @@ export default defineConfig(() => {
         input: {
           main: path.resolve('index.html'),
           badge: path.resolve('badge.html'),
+          admin: path.resolve('admin.html'),
         },
       },
     },

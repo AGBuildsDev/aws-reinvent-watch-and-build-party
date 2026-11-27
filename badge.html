@@ -258,7 +258,7 @@
                 value="Kwara Builder"
                 oninput="updateBadgePreview()"
                 onchange="updateBadgePreview()"
-                onblur="prewarmExportOnIntent()"
+                onblur="prewarmExportOnIntent(); syncGeneratedBadgeToFirebase('name_update');"
                 placeholder="e.g. Abdussomad Gbadamosi"
                 class="w-full bg-slate-950/90 border border-white/15 focus:border-emerald-400 rounded-xl px-4 py-3 text-sm text-white font-medium placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-emerald-400/25 transition-colors"
               />
@@ -456,6 +456,7 @@
         <a href="/" class="hover:text-white transition-colors">Event Details</a>
         <a href="https://trankets.com/events/aws-re-invent" target="_blank" rel="noopener noreferrer" class="hover:text-white transition-colors">Get Free Ticket</a>
         <a href="https://x.com/AWSRE_INVENT" target="_blank" rel="noopener noreferrer" class="hover:text-white transition-colors">@AWSRE_INVENT</a>
+        <a href="/admin" class="hover:text-emerald-300 transition-colors">Organizer Gallery</a>
       </div>
     </div>
   </footer>
@@ -697,11 +698,11 @@
     }
 
     function getWhatsAppCaption() {
-      return `🚀 *AWS re:Invent 2026 Watch & Build Party — Kwara State* ☁️\n\nI will be attending the AWS re:Invent Watch & Build Party at Ilorin Innovation Hub!\n\n📅 Thursday, 3rd December, 2026\n📍 Ilorin Innovation Hub\n🤝 SBG KWASU × SBG UNILORIN\n\n🎟️ Get your free ticket on Trankets:\n👉 https://trankets.com/events/aws-re-invent\n\n🪪 Create your badge: https://bit.ly/reinventbadge\n🌐 Event details: https://bit.ly/reinvent-kwara-2026\n#AWSreInventKwara #SBGKwasu #SBGUnilorin #AWSreInvent`;
+      return `🚀 *AWS re:Invent 2026 Watch & Build Party — Kwara State* ☁️\n\nI'll be attending the AWS re:Invent Watch & Build Party at Ilorin Innovation Hub!\n\n📅 Thursday, 3rd December, 2026\n📍 Ilorin Innovation Hub\n🤝 Hosted by AWS SBG UNILORIN × KWASU\n\n🎟️ Get your free ticket on Trankets:\n👉 https://trankets.com/events/aws-re-invent\n\n🪪 Create your badge: https://bit.ly/reinventbadge\n🌐 Event details: https://bit.ly/reinvent-kwara-2026\n\n#AWSreInventKwara #SBGUnilorin #SBGKwasu #AWSreInvent`;
     }
 
     function getPlainSocialCaption() {
-      return `I will be attending the AWS re:Invent 2026 Kwara State Watch & Build Party! 🚀☁️\n\nCo-hosted by @awssbgunilorin & @awssbgkwasu at Ilorin Innovation Hub (Thu, 3 Dec 2026).\n\n🎟️ Ticket: https://trankets.com/events/aws-re-invent\n🪪 Badge: https://bit.ly/reinventbadge\n\n#AWSreInventKwara #AWSreInvent`;
+      return `I'll be at the AWS re:Invent 2026 Kwara Watch & Build Party! 🚀☁️\n\nHosted by AWS SBG UNILORIN × KWASU at Ilorin Innovation Hub on Thursday, 3rd December, 2026.\n\n🎟️ Ticket: https://trankets.com/events/aws-re-invent\n🪪 Create your badge: https://bit.ly/reinventbadge\n\n#AWSreInventKwara #AWSreInvent`;
     }
 
     function updateShareLinks() {
@@ -998,6 +999,7 @@
       closeCropModal();
       baseLayerDirty = true;
       scheduleExportCache(0);
+      syncGeneratedBadgeToFirebase('photo_upload');
       showToast('Cropped photo applied to your flyer!');
     }
 
@@ -1345,12 +1347,30 @@
       document.body.removeChild(link);
     }
 
+    function syncGeneratedBadgeToFirebase(sourceAction) {
+      try {
+        const payload = {
+          attendeeName: getAttendeeName(),
+          croppedCanvas: croppedPhotoCanvas,
+          sourceAction: sourceAction || 'download',
+          consentGiven: true,
+        };
+        if (typeof window.__submitBadgeToFirebase === 'function') {
+          void window.__submitBadgeToFirebase(payload);
+        } else {
+          window.__pendingBadgeSync = window.__pendingBadgeSync || [];
+          window.__pendingBadgeSync.push(payload);
+        }
+      } catch (e) {}
+    }
+
     async function downloadBuilderBadge() {
       const btn = document.getElementById('download-badge-btn');
       const label = document.getElementById('download-btn-label');
       if (btn) btn.disabled = true;
 
       try {
+        syncGeneratedBadgeToFirebase('download');
         if (encodedVersion !== stateVersion || !cachedDataUrl) {
           await ensureLatestExport();
         }
@@ -1377,6 +1397,7 @@
     }
 
     async function shareViaNativeSheet() {
+      syncGeneratedBadgeToFirebase('share_native');
       let fileToShare = (encodedVersion === stateVersion && cachedFile) ? cachedFile : null;
       if (!fileToShare) {
         fileToShare = await ensureLatestExport();
@@ -1407,6 +1428,7 @@
 
     function handleWhatsAppShare(event) {
       updateShareLinks();
+      syncGeneratedBadgeToFirebase('share_whatsapp');
       const canShareFiles = nativeFileShareSupported || Boolean(cachedFile && navigator.canShare && navigator.canShare({ files: [cachedFile] }));
 
       if (canShareFiles) {
@@ -1461,6 +1483,7 @@
 
     function handleXShareClick() {
       updateShareLinks();
+      syncGeneratedBadgeToFirebase('share_x');
       copyTextSafely(getPlainSocialCaption());
       if (encodedVersion === stateVersion && cachedDataUrl) {
         triggerFileDownload(cachedDataUrl, getSafeFileName());
@@ -1533,5 +1556,6 @@
       scheduleExportCache(0);
     });
   </script>
+  <script type="module" src="/src/badgeSync.ts"></script>
 </body>
 </html>

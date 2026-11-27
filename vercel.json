@@ -11,7 +11,15 @@
       "destination": "/badge.html"
     },
     {
-      "source": "/((?!badge\\.html|assets/|favicon\\.svg|og-preview\\.jpg|robots\\.txt|sitemap\\.xml).*)",
+      "source": "/admin",
+      "destination": "/admin.html"
+    },
+    {
+      "source": "/admin/",
+      "destination": "/admin.html"
+    },
+    {
+      "source": "/((?!badge\\.html|admin\\.html|assets/|favicon\\.svg|og-preview\\.jpg|robots\\.txt|sitemap\\.xml).*)",
       "destination": "/index.html"
     }
   ]

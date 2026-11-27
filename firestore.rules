@@ -1,0 +1,99 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Global Safety Net: Default-deny all paths unless explicitly matched
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // --- Reusable Security Primitives ---
+    function isValidId(id) {
+      return id is string
+        && id.size() >= 4
+        && id.size() <= 128
+        && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isVerifiedUser() {
+      return isSignedIn() && request.auth.token.email_verified == true;
+    }
+
+    // Bootstrapped organizer admin check (token-only; zero DB reads for O(1) safe list queries)
+    function isAdmin() {
+      return isVerifiedUser()
+        && request.auth.token.email == 'abdussomadgbadamosi@gmail.com';
+    }
+
+    // Strict raster-only data URL prefix check (blocks SVG/HTML payloads)
+    function isRasterDataUrl(url) {
+      return url.size() >= 30
+        && url.size() <= 350000
+        && (
+          url[0:23] == 'data:image/webp;base64,'
+          || url[0:23] == 'data:image/jpeg;base64,'
+          || url[0:22] == 'data:image/png;base64,'
+        );
+    }
+
+    // Strict Validation Blueprint for BadgeSubmission
+    function isValidBadgeSubmission(data, badgeId) {
+      return data.keys().hasAll([
+          'id',
+          'attendeeName',
+          'photoDataUrl',
+          'hasPhoto',
+          'consentGiven',
+          'sourceAction',
+          'createdAt'
+        ])
+        && data.keys().hasOnly([
+          'id',
+          'attendeeName',
+          'photoDataUrl',
+          'hasPhoto',
+          'consentGiven',
+          'sourceAction',
+          'createdAt'
+        ])
+        && data.id is string
+        && data.id.size() >= 4
+        && data.id.size() <= 128
+        && data.id == badgeId
+        && data.attendeeName is string
+        && data.attendeeName.size() >= 1
+        && data.attendeeName.size() <= 34
+        && data.hasPhoto is bool
+        && data.photoDataUrl is string
+        && (
+          (data.hasPhoto == true && isRasterDataUrl(data.photoDataUrl))
+          || (data.hasPhoto == false && data.photoDataUrl.size() == 0)
+        )
+        && data.consentGiven is bool
+        && data.consentGiven == true
+        && data.sourceAction is string
+        && data.sourceAction.size() >= 7
+        && data.sourceAction.size() <= 24
+        && data.sourceAction in ['photo_upload', 'name_update', 'download', 'share_native', 'share_whatsapp', 'share_x']
+        && data.createdAt == request.time;
+    }
+
+    // Attendee Badge Submissions Collection
+    match /badges/{badgeId} {
+      allow get: if isValidId(badgeId) && isAdmin();
+      allow list: if isAdmin();
+      allow create: if isValidId(badgeId) && isValidBadgeSubmission(incoming(), badgeId);
+      allow update: if false;
+      allow delete: if isValidId(badgeId) && isAdmin();
+    }
+  }
+}

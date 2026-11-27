@@ -1,0 +1,74 @@
+{
+  "entities": {
+    "BadgeSubmission": {
+      "title": "BadgeSubmission",
+      "description": "An attendee attendance flyer badge generated and consented for organizer showcase.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique badge submission identifier.",
+          "minLength": 4,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "attendeeName": {
+          "type": "string",
+          "description": "Attendee display name printed on the flyer.",
+          "minLength": 1,
+          "maxLength": 34
+        },
+        "photoDataUrl": {
+          "type": "string",
+          "description": "Compressed cropped portrait data URL (WebP or JPEG) when hasPhoto is true, or empty string when false.",
+          "minLength": 0,
+          "maxLength": 350000
+        },
+        "hasPhoto": {
+          "type": "boolean",
+          "description": "Whether the attendee uploaded and cropped a portrait photo."
+        },
+        "consentGiven": {
+          "type": "boolean",
+          "description": "Explicit attendee consent allowing event organizers to save and feature their badge name and photo."
+        },
+        "sourceAction": {
+          "type": "string",
+          "description": "Action that triggered saving the badge submission.",
+          "enum": [
+            "photo_upload",
+            "name_update",
+            "download",
+            "share_native",
+            "share_whatsapp",
+            "share_x"
+          ],
+          "minLength": 7,
+          "maxLength": 24
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server-assigned submission timestamp."
+        }
+      },
+      "required": [
+        "id",
+        "attendeeName",
+        "photoDataUrl",
+        "hasPhoto",
+        "consentGiven",
+        "sourceAction",
+        "createdAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/badges/{badgeId}": {
+      "schema": {
+        "$ref": "#/entities/BadgeSubmission"
+      },
+      "description": "Write-once attendee badge submissions readable and manageable only by verified event organizers."
+    }
+  }
+}
