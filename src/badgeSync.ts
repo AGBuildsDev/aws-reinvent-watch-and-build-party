@@ -87,8 +87,8 @@ window.__submitBadgeToFirebase = async function submitBadgeToFirebase({
   if (!cleanName) return;
 
   const hasCustomPhoto = Boolean(croppedCanvas && croppedCanvas.width > 0 && croppedCanvas.height > 0);
-  // Skip untouched default placeholder badges when attendee neither uploaded a photo nor changed the default name
-  if (!hasCustomPhoto && cleanName === 'Kwara Builder') return;
+  // Skip untouched placeholder badges when attendee neither uploaded a photo nor typed a real name
+  if (!hasCustomPhoto && (cleanName === 'Kwara Builder' || cleanName === 'Your Name')) return;
 
   const safeAction: BadgeSourceAction = ALLOWED_SOURCE_ACTIONS.includes(sourceAction)
     ? sourceAction

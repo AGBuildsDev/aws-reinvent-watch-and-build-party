@@ -213,10 +213,10 @@
               >
                 <span
                   id="badge-display-name"
-                  class="font-heading font-extrabold text-white leading-[1.08] tracking-tight drop-shadow-[0_1px_3px_rgba(0,0,0,0.45)] w-full break-words"
+                  class="font-heading font-extrabold text-white/60 leading-[1.08] tracking-tight drop-shadow-[0_1px_3px_rgba(0,0,0,0.45)] w-full break-words"
                   style="font-size: 18px;"
                 >
-                  Kwara Builder
+                  Your Name
                 </span>
               </div>
             </div>
@@ -255,16 +255,15 @@
                 type="text"
                 id="badge-name-input"
                 maxlength="34"
-                value="Kwara Builder"
                 oninput="updateBadgePreview()"
                 onchange="updateBadgePreview()"
                 onblur="prewarmExportOnIntent(); syncGeneratedBadgeToFirebase('name_update');"
-                placeholder="e.g. Abdussomad Gbadamosi"
+                placeholder="Enter your full name"
                 class="w-full bg-slate-950/90 border border-white/15 focus:border-emerald-400 rounded-xl px-4 py-3 text-sm text-white font-medium placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-emerald-400/25 transition-colors"
               />
               <div class="mt-1.5 flex items-center justify-between text-[11px] text-slate-500">
                 <span>Fits automatically inside the gradient banner</span>
-                <span id="name-char-count" class="tabular-nums">13/34</span>
+                <span id="name-char-count" class="tabular-nums">0/34</span>
               </div>
             </div>
 
@@ -410,7 +409,7 @@
                 target="_blank"
                 rel="noopener noreferrer"
                 onpointerdown="prewarmExportOnIntent()"
-                onclick="handleXShareClick()"
+                onclick="handleXShareClick(event)"
                 class="min-h-[44px] inline-flex items-center justify-center gap-1.5 bg-white/5 hover:bg-sky-500/15 text-slate-200 hover:text-sky-300 border border-white/10 hover:border-sky-500/35 px-3 py-2 rounded-xl text-[11px] min-[390px]:text-xs font-semibold transition-colors cursor-pointer whitespace-nowrap"
               >
                 <svg class="w-3.5 h-3.5 fill-current shrink-0" viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" /></svg>
@@ -689,7 +688,7 @@
     }
 
     function getAttendeeName() {
-      return (document.getElementById('badge-name-input')?.value || '').trim() || 'Kwara Builder';
+      return (document.getElementById('badge-name-input')?.value || '').trim();
     }
 
     function getSafeFileName() {
@@ -763,11 +762,13 @@
       const displayName = document.getElementById('badge-display-name');
       const charCount = document.getElementById('name-char-count');
       const rawVal = input ? input.value : '';
-      const trimmed = rawVal.trim() || 'Kwara Builder';
+      const trimmed = rawVal.trim();
 
       if (charCount) charCount.textContent = `${rawVal.length}/34`;
       if (displayName) {
-        displayName.textContent = trimmed;
+        displayName.textContent = trimmed || 'Your Name';
+        displayName.classList.toggle('text-white/60', !trimmed);
+        displayName.classList.toggle('text-white', Boolean(trimmed));
         fitPreviewNameFont();
       }
       updateShareLinks();
@@ -1150,7 +1151,7 @@
 
     function resetBadgeForm() {
       const input = document.getElementById('badge-name-input');
-      if (input) input.value = 'Kwara Builder';
+      if (input) input.value = '';
       removeBadgePhoto();
       updateBadgePreview();
       const helper = document.getElementById('share-helper-note');
@@ -1218,7 +1219,8 @@
         ctx.drawImage(baseLayerCanvas, rx, ry, rw, rh, rx, ry, rw, rh);
       }
 
-      const name = getAttendeeName();
+      const rawName = getAttendeeName();
+      const name = rawName || 'Your Name';
       const centerX = barX + barW / 2;
       const centerY = barY + barH / 2;
       const maxTextW = barW - 36;
@@ -1231,7 +1233,7 @@
       }
 
       ctx.save();
-      ctx.fillStyle = '#FFFFFF';
+      ctx.fillStyle = rawName ? '#FFFFFF' : 'rgba(255, 255, 255, 0.55)';
       ctx.textAlign = 'center';
       ctx.textBaseline = 'middle';
       ctx.shadowColor = 'rgba(0, 0, 0, 0.38)';
@@ -1364,7 +1366,26 @@
       } catch (e) {}
     }
 
+    function requireAttendeeNameForExport(event) {
+      if (getAttendeeName()) return true;
+      if (event && typeof event.preventDefault === 'function') {
+        event.preventDefault();
+      }
+      const input = document.getElementById('badge-name-input');
+      if (input) {
+        input.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        input.focus();
+        input.classList.add('ring-2', 'ring-amber-400', 'border-amber-400');
+        setTimeout(() => {
+          input.classList.remove('ring-2', 'ring-amber-400', 'border-amber-400');
+        }, 1800);
+      }
+      showToast('Please enter your full name first!');
+      return false;
+    }
+
     async function downloadBuilderBadge() {
+      if (!requireAttendeeNameForExport()) return;
       const btn = document.getElementById('download-badge-btn');
       const label = document.getElementById('download-btn-label');
       if (btn) btn.disabled = true;
@@ -1397,6 +1418,7 @@
     }
 
     async function shareViaNativeSheet() {
+      if (!requireAttendeeNameForExport()) return;
       syncGeneratedBadgeToFirebase('share_native');
       let fileToShare = (encodedVersion === stateVersion && cachedFile) ? cachedFile : null;
       if (!fileToShare) {
@@ -1427,6 +1449,7 @@
     }
 
     function handleWhatsAppShare(event) {
+      if (!requireAttendeeNameForExport(event)) return;
       updateShareLinks();
       syncGeneratedBadgeToFirebase('share_whatsapp');
       const canShareFiles = nativeFileShareSupported || Boolean(cachedFile && navigator.canShare && navigator.canShare({ files: [cachedFile] }));
@@ -1481,7 +1504,8 @@
       showToast('PNG saved & caption copied—attach your flyer in WhatsApp!');
     }
 
-    function handleXShareClick() {
+    function handleXShareClick(event) {
+      if (!requireAttendeeNameForExport(event)) return;
       updateShareLinks();
       syncGeneratedBadgeToFirebase('share_x');
       copyTextSafely(getPlainSocialCaption());
