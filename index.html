@@ -145,10 +145,22 @@
           "availability": "https://schema.org/SoldOut",
           "validFrom": "2026-10-01"
         },
-        "performer": {
-          "@type": "Organization",
-          "name": "AWS Student Builder Groups Nigeria"
-        }
+        "performer": [
+          {
+            "@type": "Person",
+            "name": "Ewere Diagboya",
+            "jobTitle": "First AWS Hero in Africa"
+          },
+          {
+            "@type": "Person",
+            "name": "Abdulbasit Olanrewaju",
+            "jobTitle": "Leader, AWS User Group Ilorin & AWS Community Builder"
+          },
+          {
+            "@type": "Organization",
+            "name": "AWS Student Builder Groups Nigeria"
+          }
+        ]
       },
       {
         "@type": "FAQPage",
@@ -252,6 +264,13 @@
     html, body {
       scroll-behavior: smooth;
       overflow-x: clip;
+    }
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
     }
     ::selection {
       background-color: #8B5CF6;
@@ -382,31 +401,32 @@
           <span class="font-heading font-bold text-xs min-[360px]:text-sm sm:text-base tracking-tight text-white flex items-center gap-1.5 whitespace-nowrap truncate">
             SBG UNILORIN <span class="text-aws-orange font-black">×</span> KWASU
           </span>
-          <span class="hidden sm:inline text-[11px] text-aws-slateMuted font-mono uppercase tracking-wider truncate">
+          <span class="hidden sm:inline lg:hidden xl:inline text-[11px] text-aws-slateMuted font-mono uppercase tracking-wider truncate">
             re:Invent 2026 Watch &amp; Build
           </span>
         </div>
       </a>
 
       <!-- Desktop Anchor Links -->
-      <nav class="hidden lg:flex items-center gap-5 xl:gap-6" aria-label="Main Navigation">
-        <a href="#about" class="text-sm font-medium text-slate-300 hover:text-purple-400 transition-colors duration-200">About</a>
-        <a href="#highlights" class="text-sm font-medium text-slate-300 hover:text-purple-400 transition-colors duration-200">Highlights</a>
-        <a href="/badge" class="text-sm font-medium text-emerald-300 hover:text-white bg-emerald-500/10 hover:bg-emerald-500/20 px-2.5 py-1 rounded-lg border border-emerald-500/30 transition-all whitespace-nowrap shrink-0">
+      <nav class="hidden lg:flex items-center lg:gap-3 xl:gap-5" aria-label="Main Navigation">
+        <a href="#about" class="text-xs xl:text-sm font-medium text-slate-300 hover:text-purple-400 transition-colors duration-200 whitespace-nowrap shrink-0">About</a>
+        <a href="#highlights" class="text-xs xl:text-sm font-medium text-slate-300 hover:text-purple-400 transition-colors duration-200 whitespace-nowrap shrink-0">Highlights</a>
+        <a href="#speakers" class="text-xs xl:text-sm font-medium text-slate-300 hover:text-purple-400 transition-colors duration-200 whitespace-nowrap shrink-0">Speakers</a>
+        <a href="/badge" class="text-xs xl:text-sm font-medium text-emerald-300 hover:text-white bg-emerald-500/10 hover:bg-emerald-500/20 px-2.5 py-1 rounded-lg border border-emerald-500/30 transition-all whitespace-nowrap shrink-0">
           Builder Badge
         </a>
-        <a href="#prerequisites" class="text-sm font-medium text-slate-300 hover:text-purple-400 transition-colors duration-200">What to Bring</a>
-        <a href="#venue" class="text-sm font-medium text-slate-300 hover:text-purple-400 transition-colors duration-200">Venue</a>
-        <a href="#socials" class="text-sm font-medium text-slate-300 hover:text-purple-400 transition-colors duration-200">Socials</a>
-        <a href="#faq" class="text-sm font-medium text-slate-300 hover:text-purple-400 transition-colors duration-200">FAQ</a>
+        <a href="#prerequisites" class="text-xs xl:text-sm font-medium text-slate-300 hover:text-purple-400 transition-colors duration-200 whitespace-nowrap shrink-0">What to Bring</a>
+        <a href="#venue" class="text-xs xl:text-sm font-medium text-slate-300 hover:text-purple-400 transition-colors duration-200 whitespace-nowrap shrink-0">Venue</a>
+        <a href="#socials" class="text-xs xl:text-sm font-medium text-slate-300 hover:text-purple-400 transition-colors duration-200 whitespace-nowrap shrink-0">Socials</a>
+        <a href="#faq" class="text-xs xl:text-sm font-medium text-slate-300 hover:text-purple-400 transition-colors duration-200 whitespace-nowrap shrink-0">FAQ</a>
       </nav>
 
       <!-- Header CTA & Mobile Menu Toggle -->
-      <div class="flex items-center gap-3">
+      <div class="flex items-center gap-2 sm:gap-3 shrink-0">
         <!-- Desktop Registration Closed Notice Button -->
         <button type="button"
            onclick="openRsvpModal(event)"
-           class="hidden sm:inline-flex items-center justify-center gap-2 bg-slate-800/90 hover:bg-slate-800 text-amber-300 border border-amber-500/40 font-semibold px-4 py-2.5 rounded-xl text-xs sm:text-sm tracking-wide cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-400 transition-colors">
+           class="hidden sm:inline-flex items-center justify-center gap-2 bg-slate-800/90 hover:bg-slate-800 text-amber-300 border border-amber-500/40 font-semibold px-3.5 xl:px-4 py-2.5 rounded-xl text-xs xl:text-sm tracking-wide cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-400 transition-colors whitespace-nowrap shrink-0">
           <svg class="w-4 h-4 shrink-0 text-amber-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/>
           </svg>
@@ -431,6 +451,7 @@
       <div class="flex flex-col space-y-2">
         <a href="#about" onclick="closeMobileNav()" class="px-3.5 py-2.5 min-h-[44px] flex items-center text-base font-medium text-slate-200 hover:text-purple-400 hover:bg-white/5 active:bg-white/10 rounded-xl transition-colors">About</a>
         <a href="#highlights" onclick="closeMobileNav()" class="px-3.5 py-2.5 min-h-[44px] flex items-center text-base font-medium text-slate-200 hover:text-purple-400 hover:bg-white/5 active:bg-white/10 rounded-xl transition-colors">Highlights</a>
+        <a href="#speakers" onclick="closeMobileNav()" class="px-3.5 py-2.5 min-h-[44px] flex items-center text-base font-medium text-slate-200 hover:text-purple-400 hover:bg-white/5 active:bg-white/10 rounded-xl transition-colors">Speakers</a>
         <a href="/badge" onclick="closeMobileNav()" class="px-3.5 py-2.5 min-h-[44px] flex items-center justify-between text-base font-medium text-emerald-300 hover:text-white bg-emerald-500/10 hover:bg-emerald-500/20 rounded-xl border border-emerald-500/30 transition-colors">
           <span>Builder Badge</span>
           <span class="text-[10px] font-mono uppercase bg-emerald-500/20 text-emerald-300 px-2 py-0.5 rounded border border-emerald-500/30">New Page</span>
@@ -459,11 +480,11 @@
   <!-- ========================================================================= -->
   <!-- 2. HERO SECTION (Bespoke 2-Column Developer Portal Layout)                 -->
   <!-- ========================================================================= -->
-  <section id="hero" class="relative pt-24 pb-16 sm:pt-32 sm:pb-20 md:pt-40 md:pb-32 overflow-hidden z-10">
+  <section id="hero" class="relative pt-24 pb-14 sm:pt-32 sm:pb-20 md:pt-36 md:pb-28 overflow-hidden z-10">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       
       <!-- 2-Column Responsive Layout -->
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center mb-12 sm:mb-14">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 sm:gap-10 lg:gap-12 items-center mb-10 sm:mb-14">
         
         <!-- Left Column: Hero Text, Headings & CTAs (Left-Aligned) -->
         <div class="lg:col-span-7 text-left flex flex-col items-start min-w-0">
@@ -480,7 +501,7 @@
           </div>
 
           <!-- Main Headline (Amber to Orange to Electric Purple Gradient) -->
-          <h1 class="font-heading text-3xl min-[380px]:text-4xl sm:text-5xl lg:text-6xl font-extrabold text-aws-offwhite tracking-tight leading-[1.08] mb-5 sm:mb-6">
+          <h1 class="font-heading text-[1.75rem] min-[360px]:text-3xl min-[400px]:text-4xl sm:text-5xl lg:text-6xl font-extrabold text-aws-offwhite tracking-tight leading-[1.08] mb-4 sm:mb-6">
             AWS re:Invent 2026 <br class="hidden sm:inline" />
             <span class="bg-gradient-to-r from-amber-400 via-orange-400 to-purple-400 bg-clip-text text-transparent">
               Kwara State Watch Party
@@ -860,13 +881,13 @@
   <!-- ========================================================================= -->
   <!-- 4. EVENT HIGHLIGHTS SECTION ("What You'll Experience")                    -->
   <!-- ========================================================================= -->
-    <section id="highlights" class="py-20 md:py-28 relative z-10">
+    <section id="highlights" class="py-16 sm:py-20 md:py-28 relative z-10">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       
       <!-- Section Header -->
-      <div class="text-center max-w-3xl mx-auto mb-12 sm:mb-16">
-        <div class="inline-flex items-center gap-2.5 px-3 py-1 rounded-full bg-purple-500/10 border border-purple-500/30 text-purple-300 font-mono text-xs uppercase tracking-wider mb-2.5 shadow-sm">
-          <span class="w-1.5 h-1.5 rounded-full bg-purple-400"></span>
+      <div class="text-center max-w-3xl mx-auto mb-10 sm:mb-16">
+        <div class="inline-flex flex-wrap items-center justify-center gap-x-2.5 gap-y-1 max-w-full px-3 py-1 rounded-full bg-purple-500/10 border border-purple-500/30 text-purple-300 font-mono text-[11px] sm:text-xs uppercase tracking-wider mb-2.5 shadow-sm">
+          <span class="w-1.5 h-1.5 rounded-full bg-purple-400 shrink-0"></span>
           <span>What You’ll Experience</span>
           <span class="text-purple-400/50">·</span>
           <span class="text-amber-400">Event Highlights</span>
@@ -1031,18 +1052,90 @@
     </div>
   </section>
 
+  <!-- ========================================================================= -->
+  <!-- 4B. FEATURED SPEAKERS SECTION                                             -->
+  <!-- ========================================================================= -->
+  <section id="speakers" class="py-16 sm:py-20 md:py-28 relative z-10 border-t border-white/5 bg-slate-900/40">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
 
+      <!-- Section Header -->
+      <div class="text-center max-w-2xl mx-auto mb-10 sm:mb-12">
+        <div class="inline-flex flex-wrap items-center justify-center gap-x-2.5 gap-y-1 max-w-full px-3.5 py-1.5 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-300 font-mono text-[11px] sm:text-xs uppercase tracking-wider mb-3 shadow-sm">
+          <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 shrink-0"></span>
+          <span>Guest Speakers</span>
+          <span class="text-emerald-400/50">·</span>
+          <span class="text-purple-300">AWS Community Leaders</span>
+        </div>
+        <h2 class="font-heading text-2xl sm:text-3xl md:text-4xl font-extrabold text-white tracking-tight mb-2.5">
+          Meet Our Speakers
+        </h2>
+        <p class="text-sm sm:text-base text-aws-slateMuted">
+          Learn from experienced AWS cloud leaders and community pioneers joining us live at Ilorin Innovation Hub.
+        </p>
+      </div>
+
+      <!-- Clean 2-Column Speaker Flyers Showcase -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-5 sm:gap-8 items-stretch">
+
+        <!-- Speaker 1: Mr. Ewere Diagboya -->
+        <article class="glass-card interactive-card rounded-2xl p-2.5 sm:p-3.5 border border-white/10 hover:border-purple-500/45 transition-all duration-300 flex flex-col group">
+          <div class="aspect-[945/1080] w-full rounded-xl bg-slate-950 overflow-hidden border border-white/10 shrink-0">
+            <img
+              src="/assets/aistudio/IMG-20261202-WA0192_3bad010a.jpg"
+              alt="Meet our Speaker: Mr. Ewere Diagboya — First AWS Hero in Africa"
+              width="945"
+              height="1080"
+              loading="lazy"
+              class="w-full h-full object-cover group-hover:scale-[1.015] transition-transform duration-500 block"
+            />
+          </div>
+          <div class="pt-3.5 px-1.5 pb-1 text-left flex-1 flex flex-col justify-center">
+            <h3 class="font-heading text-base sm:text-lg font-extrabold text-white group-hover:text-purple-300 transition-colors leading-snug">
+              Mr. Ewere Diagboya
+            </h3>
+            <p class="text-xs sm:text-sm text-aws-slateMuted mt-0.5 leading-snug">
+              First AWS Hero in Africa
+            </p>
+          </div>
+        </article>
+
+        <!-- Speaker 2: Abdulbasit Olanrewaju -->
+        <article class="glass-card interactive-card rounded-2xl p-2.5 sm:p-3.5 border border-white/10 hover:border-purple-500/45 transition-all duration-300 flex flex-col group">
+          <div class="aspect-[945/1080] w-full rounded-xl bg-slate-950 overflow-hidden border border-white/10 shrink-0">
+            <img
+              src="/assets/aistudio/IMG-20261202-WA0193_eb0e2b21.jpg"
+              alt="Meet our Speaker: Abdulbasit Olanrewaju — Leader, AWS User Group Ilorin and AWS Community Builder"
+              width="945"
+              height="1080"
+              loading="lazy"
+              class="w-full h-full object-cover group-hover:scale-[1.015] transition-transform duration-500 block"
+            />
+          </div>
+          <div class="pt-3.5 px-1.5 pb-1 text-left flex-1 flex flex-col justify-center">
+            <h3 class="font-heading text-base sm:text-lg font-extrabold text-white group-hover:text-purple-300 transition-colors leading-snug">
+              Abdulbasit Olanrewaju
+            </h3>
+            <p class="text-xs sm:text-sm text-aws-slateMuted mt-0.5 leading-snug">
+              Leader, AWS User Group Ilorin · AWS Community Builder
+            </p>
+          </div>
+        </article>
+
+      </div>
+
+    </div>
+  </section>
 
 <!-- ========================================================================= -->
   <!-- 5. PREREQUISITES / "WHAT TO BRING" SECTION                                -->
   <!-- ========================================================================= -->
-  <section id="prerequisites" class="py-20 md:py-28 relative z-10 border-t border-white/5 bg-slate-900/30">
+  <section id="prerequisites" class="py-16 sm:py-20 md:py-28 relative z-10 border-t border-white/5 bg-slate-900/30">
     <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
       
       <!-- Header -->
-      <div class="text-center max-w-2xl mx-auto mb-12 sm:mb-16">
-        <div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-purple-500/10 border border-purple-500/30 text-purple-300 font-mono text-xs uppercase tracking-wider mb-3 shadow-sm">
-          <span class="w-1.5 h-1.5 rounded-full bg-purple-400"></span>
+      <div class="text-center max-w-2xl mx-auto mb-10 sm:mb-14">
+        <div class="inline-flex flex-wrap items-center justify-center gap-x-2.5 gap-y-1 max-w-full px-3.5 py-1.5 rounded-full bg-purple-500/10 border border-purple-500/30 text-purple-300 font-mono text-[11px] sm:text-xs uppercase tracking-wider mb-3 shadow-sm">
+          <span class="w-1.5 h-1.5 rounded-full bg-purple-400 shrink-0"></span>
           <span>Workshop Prerequisites</span>
           <span class="text-purple-400/50">·</span>
           <span class="text-amber-400">What to Bring</span>
@@ -1083,11 +1176,13 @@
           
           <!-- Item 1: Laptop & Charger -->
           <details class="prereq-item glass-card rounded-xl border border-white/10 group transition-all duration-200 hover:border-purple-500/40 bg-slate-900/60 overflow-hidden">
-            <summary class="p-3.5 sm:p-4 flex items-center justify-between gap-3 cursor-pointer list-none select-none">
-              <div class="flex items-center gap-3 min-w-0">
+            <summary class="p-3.5 sm:p-4 min-h-[48px] flex items-center justify-between gap-3 cursor-pointer list-none select-none">
+              <div class="flex items-center gap-3 min-w-0 flex-1">
                 <input type="checkbox" checked onchange="updateReadiness()" onclick="event.stopPropagation()" class="checklist-box w-5 h-5 rounded text-aws-orange focus:ring-aws-orange focus:ring-offset-slate-900 accent-aws-orange cursor-pointer shrink-0">
-                <span class="font-heading font-bold text-sm sm:text-base text-white group-hover:text-purple-300 transition-colors truncate">1. Laptop &amp; Charger</span>
-                <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 uppercase border border-emerald-500/30 shrink-0">Mandatory</span>
+                <div class="flex flex-wrap items-center gap-x-2.5 gap-y-1 min-w-0">
+                  <span class="font-heading font-bold text-sm sm:text-base text-white group-hover:text-purple-300 transition-colors leading-snug">1. Laptop &amp; Charger</span>
+                  <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 uppercase border border-emerald-500/30 shrink-0">Mandatory</span>
+                </div>
               </div>
               <div class="flex items-center gap-1.5 text-xs font-mono text-purple-400 shrink-0">
                 <span class="hidden sm:inline text-[11px] text-slate-400 font-sans group-open:hidden">Tip</span>
@@ -1103,11 +1198,13 @@
 
           <!-- Item 2: Extension Multi-Plug -->
           <details class="prereq-item glass-card rounded-xl border border-white/10 group transition-all duration-200 hover:border-purple-500/40 bg-slate-900/60 overflow-hidden">
-            <summary class="p-3.5 sm:p-4 flex items-center justify-between gap-3 cursor-pointer list-none select-none">
-              <div class="flex items-center gap-3 min-w-0">
+            <summary class="p-3.5 sm:p-4 min-h-[48px] flex items-center justify-between gap-3 cursor-pointer list-none select-none">
+              <div class="flex items-center gap-3 min-w-0 flex-1">
                 <input type="checkbox" checked onchange="updateReadiness()" onclick="event.stopPropagation()" class="checklist-box w-5 h-5 rounded text-aws-orange focus:ring-aws-orange focus:ring-offset-slate-900 accent-aws-orange cursor-pointer shrink-0">
-                <span class="font-heading font-bold text-sm sm:text-base text-white group-hover:text-purple-300 transition-colors truncate">2. Extension Multi-Plug</span>
-                <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-amber-500/20 text-amber-300 uppercase border border-amber-500/30 shrink-0">Recommended</span>
+                <div class="flex flex-wrap items-center gap-x-2.5 gap-y-1 min-w-0">
+                  <span class="font-heading font-bold text-sm sm:text-base text-white group-hover:text-purple-300 transition-colors leading-snug">2. Extension Multi-Plug</span>
+                  <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-amber-500/20 text-amber-300 uppercase border border-amber-500/30 shrink-0">Recommended</span>
+                </div>
               </div>
               <div class="flex items-center gap-1.5 text-xs font-mono text-purple-400 shrink-0">
                 <span class="hidden sm:inline text-[11px] text-slate-400 font-sans group-open:hidden">Tip</span>
@@ -1123,11 +1220,13 @@
 
           <!-- Item 3: AWS Account / Builder ID -->
           <details class="prereq-item glass-card rounded-xl border border-white/10 group transition-all duration-200 hover:border-purple-500/40 bg-slate-900/60 overflow-hidden">
-            <summary class="p-3.5 sm:p-4 flex items-center justify-between gap-3 cursor-pointer list-none select-none">
-              <div class="flex items-center gap-3 min-w-0">
+            <summary class="p-3.5 sm:p-4 min-h-[48px] flex items-center justify-between gap-3 cursor-pointer list-none select-none">
+              <div class="flex items-center gap-3 min-w-0 flex-1">
                 <input type="checkbox" checked onchange="updateReadiness()" onclick="event.stopPropagation()" class="checklist-box w-5 h-5 rounded text-aws-orange focus:ring-aws-orange focus:ring-offset-slate-900 accent-aws-orange cursor-pointer shrink-0">
-                <span class="font-heading font-bold text-sm sm:text-base text-white group-hover:text-purple-300 transition-colors truncate">3. Active AWS Builder ID / Account</span>
-                <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 uppercase border border-emerald-500/30 shrink-0">Essential</span>
+                <div class="flex flex-wrap items-center gap-x-2.5 gap-y-1 min-w-0">
+                  <span class="font-heading font-bold text-sm sm:text-base text-white group-hover:text-purple-300 transition-colors leading-snug">3. Active AWS Builder ID / Account</span>
+                  <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 uppercase border border-emerald-500/30 shrink-0">Essential</span>
+                </div>
               </div>
               <div class="flex items-center gap-1.5 text-xs font-mono text-purple-400 shrink-0">
                 <span class="hidden sm:inline text-[11px] text-slate-400 font-sans group-open:hidden">Tip</span>
@@ -1143,11 +1242,13 @@
 
           <!-- Item 4: Code Editor / VS Code -->
           <details class="prereq-item glass-card rounded-xl border border-white/10 group transition-all duration-200 hover:border-purple-500/40 bg-slate-900/60 overflow-hidden">
-            <summary class="p-3.5 sm:p-4 flex items-center justify-between gap-3 cursor-pointer list-none select-none">
-              <div class="flex items-center gap-3 min-w-0">
+            <summary class="p-3.5 sm:p-4 min-h-[48px] flex items-center justify-between gap-3 cursor-pointer list-none select-none">
+              <div class="flex items-center gap-3 min-w-0 flex-1">
                 <input type="checkbox" checked onchange="updateReadiness()" onclick="event.stopPropagation()" class="checklist-box w-5 h-5 rounded text-aws-orange focus:ring-aws-orange focus:ring-offset-slate-900 accent-aws-orange cursor-pointer shrink-0">
-                <span class="font-heading font-bold text-sm sm:text-base text-white group-hover:text-purple-300 transition-colors truncate">4. VS Code Pre-installed</span>
-                <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-sky-500/20 text-sky-300 uppercase border border-sky-500/30 shrink-0">Ready Setup</span>
+                <div class="flex flex-wrap items-center gap-x-2.5 gap-y-1 min-w-0">
+                  <span class="font-heading font-bold text-sm sm:text-base text-white group-hover:text-purple-300 transition-colors leading-snug">4. VS Code Pre-installed</span>
+                  <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-sky-500/20 text-sky-300 uppercase border border-sky-500/30 shrink-0">Ready Setup</span>
+                </div>
               </div>
               <div class="flex items-center gap-1.5 text-xs font-mono text-purple-400 shrink-0">
                 <span class="hidden sm:inline text-[11px] text-slate-400 font-sans group-open:hidden">Tip</span>
@@ -1163,11 +1264,13 @@
 
           <!-- Item 5: Mindset & Eagerness to Learn -->
           <details class="prereq-item glass-card rounded-xl border border-white/10 group transition-all duration-200 hover:border-purple-500/40 bg-slate-900/60 overflow-hidden">
-            <summary class="p-3.5 sm:p-4 flex items-center justify-between gap-3 cursor-pointer list-none select-none">
-              <div class="flex items-center gap-3 min-w-0">
+            <summary class="p-3.5 sm:p-4 min-h-[48px] flex items-center justify-between gap-3 cursor-pointer list-none select-none">
+              <div class="flex items-center gap-3 min-w-0 flex-1">
                 <input type="checkbox" checked onchange="updateReadiness()" onclick="event.stopPropagation()" class="checklist-box w-5 h-5 rounded text-aws-orange focus:ring-aws-orange focus:ring-offset-slate-900 accent-aws-orange cursor-pointer shrink-0">
-                <span class="font-heading font-bold text-sm sm:text-base text-white group-hover:text-purple-300 transition-colors truncate">5. Curiosity &amp; Builder Mindset</span>
-                <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-purple-500/20 text-purple-300 uppercase border border-purple-500/30 shrink-0">Mindset</span>
+                <div class="flex flex-wrap items-center gap-x-2.5 gap-y-1 min-w-0">
+                  <span class="font-heading font-bold text-sm sm:text-base text-white group-hover:text-purple-300 transition-colors leading-snug">5. Curiosity &amp; Builder Mindset</span>
+                  <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-purple-500/20 text-purple-300 uppercase border border-purple-500/30 shrink-0">Mindset</span>
+                </div>
               </div>
               <div class="flex items-center gap-1.5 text-xs font-mono text-purple-400 shrink-0">
                 <span class="hidden sm:inline text-[11px] text-slate-400 font-sans group-open:hidden">Tip</span>
@@ -1200,13 +1303,13 @@
   <!-- ========================================================================= -->
   <!-- 6. VENUE & LOCATION SECTION                                               -->
   <!-- ========================================================================= -->
-  <section id="venue" class="py-20 md:py-28 relative z-10">
+  <section id="venue" class="py-16 sm:py-20 md:py-28 relative z-10">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       
       <!-- Section Header -->
       <div class="text-center max-w-2xl mx-auto mb-8 sm:mb-10">
-        <div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-purple-500/10 border border-purple-500/30 text-purple-300 font-mono text-xs uppercase tracking-wider mb-3 shadow-sm">
-          <span class="w-1.5 h-1.5 rounded-full bg-purple-400"></span>
+        <div class="inline-flex flex-wrap items-center justify-center gap-x-2.5 gap-y-1 max-w-full px-3.5 py-1.5 rounded-full bg-purple-500/10 border border-purple-500/30 text-purple-300 font-mono text-[11px] sm:text-xs uppercase tracking-wider mb-3 shadow-sm">
+          <span class="w-1.5 h-1.5 rounded-full bg-purple-400 shrink-0"></span>
           <span>Location &amp; Logistics</span>
           <span class="text-purple-400/50">·</span>
           <span class="text-amber-400">Venue Guide</span>
@@ -1300,17 +1403,17 @@
             </div>
 
             <!-- Action Buttons -->
-            <div class="pt-4 border-t border-white/10 flex flex-wrap items-center gap-3">
+            <div class="pt-4 border-t border-white/10 flex flex-col sm:flex-row flex-wrap items-stretch sm:items-center gap-2.5 sm:gap-3">
               <a href="https://maps.google.com/?q=Ilorin+Innovation+Hub+Kwara+State" target="_blank" rel="noopener noreferrer" 
-                 class="inline-flex items-center gap-2 bg-white/10 hover:bg-white/20 text-white font-heading font-semibold text-xs sm:text-sm px-5 py-2.5 rounded-xl transition-colors border border-white/10">
-                <svg class="w-4 h-4 text-aws-orange" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                 class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-white/10 hover:bg-white/20 text-white font-heading font-semibold text-xs sm:text-sm px-5 py-2.5 rounded-xl transition-colors border border-white/10">
+                <svg class="w-4 h-4 text-aws-orange shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/>
                 </svg>
                 <span>Open in Google Maps</span>
               </a>
 
-              <button onclick="copyVenueAddress()" class="inline-flex items-center gap-2 bg-transparent hover:bg-white/5 text-aws-slateMuted hover:text-white text-xs sm:text-sm px-4 py-2.5 rounded-xl transition-colors border border-white/5 font-mono">
-                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <button onclick="copyVenueAddress()" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-transparent hover:bg-white/5 text-aws-slateMuted hover:text-white text-xs sm:text-sm px-4 py-2.5 rounded-xl transition-colors border border-white/5 font-mono">
+                <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/>
                 </svg>
                 <span id="copy-btn-text">Copy Address</span>
@@ -1320,7 +1423,7 @@
           </div>
 
           <!-- Right Column: Embedded Responsive Google Map Iframe -->
-          <div class="lg:col-span-5 min-h-[280px] sm:min-h-[340px] lg:min-h-full bg-slate-950 relative border-t lg:border-t-0 lg:border-l border-white/10 flex flex-col">
+          <div class="lg:col-span-5 min-h-[260px] sm:min-h-[340px] lg:min-h-[380px] bg-slate-950 relative border-t lg:border-t-0 lg:border-l border-white/10 flex flex-col">
             <div class="absolute top-4 left-4 z-20 pointer-events-none">
               <div class="bg-aws-squidDark/90 backdrop-blur-md px-3 py-1.5 rounded-lg border border-white/15 text-xs text-white font-mono shadow-md flex items-center gap-2">
                 <span class="w-2 h-2 rounded-full bg-red-500 animate-ping"></span>
@@ -1332,7 +1435,7 @@
             <iframe 
               title="Ilorin Innovation Hub Location Map"
               src="https://maps.google.com/maps?q=Ilorin+Innovation+Hub,+Ilorin,+Kwara+State,+Nigeria&t=&z=14&ie=UTF8&iwloc=&output=embed" 
-              class="w-full h-full min-h-[280px] sm:min-h-[340px] border-0 filter grayscale-[25%] contrast-[1.1]" 
+              class="w-full h-[260px] sm:h-[340px] lg:h-full lg:flex-1 border-0 filter grayscale-[25%] contrast-[1.1]" 
               loading="lazy" 
               referrerpolicy="no-referrer-when-downgrade"
               allowfullscreen>
@@ -1352,13 +1455,13 @@
   <!-- ========================================================================= -->
   <!-- 7. OFFICIAL EVENT SOCIAL CHANNELS SECTION                                 -->
   <!-- ========================================================================= -->
-    <section id="socials" class="py-20 md:py-28 relative z-10 border-t border-white/5 bg-slate-900/40">
+    <section id="socials" class="py-16 sm:py-20 md:py-28 relative z-10 border-t border-white/5 bg-slate-900/40">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       
       <!-- Section Header -->
-      <div class="text-center max-w-3xl mx-auto mb-12 sm:mb-16">
-        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-purple-500/10 border border-purple-500/30 text-purple-300 font-mono text-xs uppercase tracking-wider mb-2.5 shadow-sm">
-          <span class="w-1.5 h-1.5 rounded-full bg-purple-400 animate-pulse"></span>
+      <div class="text-center max-w-3xl mx-auto mb-10 sm:mb-16">
+        <div class="inline-flex flex-wrap items-center justify-center gap-x-2 gap-y-1 max-w-full px-3 py-1 rounded-full bg-purple-500/10 border border-purple-500/30 text-purple-300 font-mono text-[11px] sm:text-xs uppercase tracking-wider mb-2.5 shadow-sm">
+          <span class="w-1.5 h-1.5 rounded-full bg-purple-400 animate-pulse shrink-0"></span>
           <span>Official Event Channels</span>
           <span class="text-purple-400/50">·</span>
           <span class="text-amber-400">Join the Community</span>
@@ -1505,12 +1608,12 @@
   <!-- ========================================================================= -->
   <!-- 8. FREQUENTLY ASKED QUESTIONS SECTION                                     -->
   <!-- ========================================================================= -->
-  <section id="faq" class="py-20 md:py-28 relative z-10 border-t border-white/5 bg-slate-900/20">
+  <section id="faq" class="py-16 sm:py-20 md:py-28 relative z-10 border-t border-white/5 bg-slate-900/20">
     <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
       
-      <div class="text-center max-w-2xl mx-auto mb-12 sm:mb-16">
-        <div class="inline-flex items-center gap-2.5 px-3 py-1 rounded-full bg-purple-500/10 border border-purple-500/30 text-purple-300 font-mono text-xs uppercase tracking-wider mb-3 shadow-sm">
-          <span class="w-1.5 h-1.5 rounded-full bg-purple-400"></span>
+      <div class="text-center max-w-2xl mx-auto mb-10 sm:mb-16">
+        <div class="inline-flex flex-wrap items-center justify-center gap-x-2.5 gap-y-1 max-w-full px-3 py-1 rounded-full bg-purple-500/10 border border-purple-500/30 text-purple-300 font-mono text-[11px] sm:text-xs uppercase tracking-wider mb-3 shadow-sm">
+          <span class="w-1.5 h-1.5 rounded-full bg-purple-400 shrink-0"></span>
           <span>Frequently Asked Questions</span>
           <span class="text-purple-400/50">·</span>
           <span class="text-amber-400">Knowledge Base</span>
@@ -1524,9 +1627,9 @@
         
         <!-- FAQ 1 -->
         <details class="glass-card rounded-xl p-4 sm:p-5 border border-white/10 group cursor-pointer transition-all duration-200 hover:border-purple-500/40 hover:shadow-lg hover:shadow-purple-500/10">
-          <summary class="font-heading font-bold text-base sm:text-lg text-white flex items-center justify-between list-none">
+          <summary class="font-heading font-bold text-sm sm:text-base md:text-lg text-white flex items-center justify-between gap-3 list-none">
             <span>Is the AWS re:Invent Watch &amp; Build Party free to attend?</span>
-            <span class="text-purple-400 transition-transform duration-200 group-open:rotate-180 font-mono text-xs">▼</span>
+            <span class="text-purple-400 transition-transform duration-200 group-open:rotate-180 font-mono text-xs shrink-0">▼</span>
           </summary>
           <p class="text-sm text-aws-slateMuted mt-3 pt-3 border-t border-white/5 leading-relaxed font-sans">
             Yes, 100% free! Admission, access to keynote streams, guided hands-on build mentorship, community swag, and light refreshments are completely free for confirmed pass holders. Registration is now closed.
@@ -1535,9 +1638,9 @@
 
         <!-- FAQ 2 -->
         <details class="glass-card rounded-xl p-4 sm:p-5 border border-white/10 group cursor-pointer transition-all duration-200 hover:border-purple-500/40 hover:shadow-lg hover:shadow-purple-500/10">
-          <summary class="font-heading font-bold text-base sm:text-lg text-white flex items-center justify-between list-none">
+          <summary class="font-heading font-bold text-sm sm:text-base md:text-lg text-white flex items-center justify-between gap-3 list-none">
             <span>Is registration still open for the event?</span>
-            <span class="text-purple-400 transition-transform duration-200 group-open:rotate-180 font-mono text-xs">▼</span>
+            <span class="text-purple-400 transition-transform duration-200 group-open:rotate-180 font-mono text-xs shrink-0">▼</span>
           </summary>
           <p class="text-sm text-aws-slateMuted mt-3 pt-3 border-t border-white/5 leading-relaxed font-sans">
             Registration has officially <strong class="text-amber-300">closed</strong> across Trankets and AWS Builder Center. Only confirmed pass holders will be checked in at Ilorin Innovation Hub. Already registered? Create your <a href="/badge" class="text-emerald-300 hover:underline font-semibold">Attendance Badge</a> and follow our official pages for event updates.
@@ -1546,9 +1649,9 @@
 
         <!-- FAQ 3 -->
         <details class="glass-card rounded-xl p-4 sm:p-5 border border-white/10 group cursor-pointer transition-all duration-200 hover:border-purple-500/40 hover:shadow-lg hover:shadow-purple-500/10">
-          <summary class="font-heading font-bold text-base sm:text-lg text-white flex items-center justify-between list-none">
+          <summary class="font-heading font-bold text-sm sm:text-base md:text-lg text-white flex items-center justify-between gap-3 list-none">
             <span>I am a complete beginner to AWS. Can I still attend?</span>
-            <span class="text-purple-400 transition-transform duration-200 group-open:rotate-180 font-mono text-xs">▼</span>
+            <span class="text-purple-400 transition-transform duration-200 group-open:rotate-180 font-mono text-xs shrink-0">▼</span>
           </summary>
           <p class="text-sm text-aws-slateMuted mt-3 pt-3 border-t border-white/5 leading-relaxed font-sans">
             Absolutely! AWS Student Builder Groups are designed specifically to welcome and empower novices. We have technical floor leads from UNILORIN and KWASU ready to guide you step-by-step through setting up your first cloud service.
@@ -1557,9 +1660,9 @@
 
         <!-- FAQ 4 -->
         <details class="glass-card rounded-xl p-4 sm:p-5 border border-white/10 group cursor-pointer transition-all duration-200 hover:border-purple-500/40 hover:shadow-lg hover:shadow-purple-500/10">
-          <summary class="font-heading font-bold text-base sm:text-lg text-white flex items-center justify-between list-none">
+          <summary class="font-heading font-bold text-sm sm:text-base md:text-lg text-white flex items-center justify-between gap-3 list-none">
             <span>Can non-students or developers from outside UNILORIN and KWASU attend?</span>
-            <span class="text-purple-400 transition-transform duration-200 group-open:rotate-180 font-mono text-xs">▼</span>
+            <span class="text-purple-400 transition-transform duration-200 group-open:rotate-180 font-mono text-xs shrink-0">▼</span>
           </summary>
           <p class="text-sm text-aws-slateMuted mt-3 pt-3 border-t border-white/5 leading-relaxed font-sans">
             Yes! While organized collaboratively by the student builder groups of UNILORIN and KWASU, the event is open to tech enthusiasts, bootcamp students, self-taught coders, and professionals across the Kwara State tech ecosystem.
@@ -1568,9 +1671,9 @@
 
         <!-- FAQ 5 -->
         <details class="glass-card rounded-xl p-4 sm:p-5 border border-white/10 group cursor-pointer transition-all duration-200 hover:border-purple-500/40 hover:shadow-lg hover:shadow-purple-500/10">
-          <summary class="font-heading font-bold text-base sm:text-lg text-white flex items-center justify-between list-none">
+          <summary class="font-heading font-bold text-sm sm:text-base md:text-lg text-white flex items-center justify-between gap-3 list-none">
             <span>Do I need a paid AWS account?</span>
-            <span class="text-purple-400 transition-transform duration-200 group-open:rotate-180 font-mono text-xs">▼</span>
+            <span class="text-purple-400 transition-transform duration-200 group-open:rotate-180 font-mono text-xs shrink-0">▼</span>
           </summary>
           <p class="text-sm text-aws-slateMuted mt-3 pt-3 border-t border-white/5 leading-relaxed font-sans">
             No! You can use an AWS Free Tier account or an AWS Builder ID. All workshop exercises are architected strictly within the AWS Free Tier boundaries so no credit charges occur.
@@ -1579,9 +1682,9 @@
 
         <!-- FAQ 6 -->
         <details class="glass-card rounded-xl p-4 sm:p-5 border border-white/10 group cursor-pointer transition-all duration-200 hover:border-purple-500/40 hover:shadow-lg hover:shadow-purple-500/10">
-          <summary class="font-heading font-bold text-base sm:text-lg text-white flex items-center justify-between list-none">
+          <summary class="font-heading font-bold text-sm sm:text-base md:text-lg text-white flex items-center justify-between gap-3 list-none">
             <span>Where can I follow official event updates, speaker drops, and build challenges?</span>
-            <span class="text-purple-400 transition-transform duration-200 group-open:rotate-180 font-mono text-xs">▼</span>
+            <span class="text-purple-400 transition-transform duration-200 group-open:rotate-180 font-mono text-xs shrink-0">▼</span>
           </summary>
           <p class="text-sm text-aws-slateMuted mt-3 pt-3 border-t border-white/5 leading-relaxed font-sans">
             Follow the official event accounts on <a href="https://x.com/AWSRE_INVENT" target="_blank" rel="noopener noreferrer" class="text-sky-400 hover:underline font-mono">X (@AWSRE_INVENT)</a>, <a href="https://www.instagram.com/awsre.invent/" target="_blank" rel="noopener noreferrer" class="text-pink-400 hover:underline font-mono">Instagram (@awsre.invent)</a>, <a href="https://www.tiktok.com/@awsreinvent" target="_blank" rel="noopener noreferrer" class="text-fuchsia-400 hover:underline font-mono">TikTok (@awsreinvent)</a>, and <a href="https://www.linkedin.com/company/aws-re-invent-watch-build/" target="_blank" rel="noopener noreferrer" class="text-blue-400 hover:underline font-mono">LinkedIn (AWS re:Invent Watch &amp; Build)</a>! We post keynote alerts, speaker profiles, event date confirmations, and live streams across these pages.
@@ -1980,7 +2083,7 @@
   </button>
 
   <!-- Toast Notification Container (Positioned safely above floating action) -->
-  <div id="toast" class="fixed bottom-20 left-4 right-4 sm:left-auto sm:bottom-22 sm:right-8 sm:max-w-sm z-50 hidden glass-card rounded-xl px-4 py-3 border border-aws-orange/40 text-xs sm:text-sm text-white shadow-xl flex items-center gap-2 transition-opacity font-mono">
+  <div id="toast" class="fixed bottom-20 left-4 right-4 sm:left-auto sm:bottom-24 sm:right-8 sm:max-w-sm z-50 hidden glass-card rounded-xl px-4 py-3 border border-aws-orange/40 text-xs sm:text-sm text-white shadow-xl flex items-center gap-2 transition-opacity font-mono">
     <svg class="w-4 h-4 text-aws-orange shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
       <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
     </svg>

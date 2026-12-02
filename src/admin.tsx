@@ -383,23 +383,23 @@ function AdminGalleryApp() {
   return (
     <div className="min-h-screen flex flex-col bg-[#0B1120] text-slate-100">
       <header className="sticky top-0 z-30 backdrop-blur-md bg-[#0B1120]/90 border-b border-white/10">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
-          <div className="flex items-center gap-3 min-w-0">
+        <div className="max-w-6xl mx-auto px-3 sm:px-6 h-16 flex items-center justify-between gap-2 sm:gap-3">
+          <div className="flex items-center gap-2 sm:gap-3 min-w-0">
             <a
               href="/"
-              className="font-bold text-sm sm:text-base text-white whitespace-nowrap hover:text-emerald-300 transition-colors"
+              className="font-bold text-xs min-[380px]:text-sm sm:text-base text-white whitespace-nowrap truncate hover:text-emerald-300 transition-colors"
             >
               SBG UNILORIN <span className="text-[#FF9900]">×</span> KWASU
             </a>
             <span className="hidden sm:inline-block text-xs text-slate-500">/</span>
-            <span className="hidden sm:inline-block text-xs font-mono text-emerald-400">
+            <span className="hidden sm:inline-block text-xs font-mono text-emerald-400 whitespace-nowrap">
               Organizer Badge Gallery
             </span>
           </div>
-          <div className="flex items-center gap-2 shrink-0">
+          <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
             <a
               href="/badge"
-              className="px-3 py-1.5 rounded-lg bg-white/5 hover:bg-white/10 border border-white/10 text-xs font-medium text-slate-200 transition-colors whitespace-nowrap"
+              className="px-2.5 sm:px-3 py-1.5 rounded-lg bg-white/5 hover:bg-white/10 border border-white/10 text-[11px] sm:text-xs font-medium text-slate-200 transition-colors whitespace-nowrap"
             >
               Badge Studio
             </a>
@@ -407,7 +407,7 @@ function AdminGalleryApp() {
               <button
                 type="button"
                 onClick={handleSignOut}
-                className="px-3 py-1.5 rounded-lg bg-red-500/10 hover:bg-red-500/20 border border-red-500/30 text-xs font-medium text-red-300 transition-colors cursor-pointer whitespace-nowrap"
+                className="px-2.5 sm:px-3 py-1.5 rounded-lg bg-red-500/10 hover:bg-red-500/20 border border-red-500/30 text-[11px] sm:text-xs font-medium text-red-300 transition-colors cursor-pointer whitespace-nowrap"
               >
                 Sign Out
               </button>
@@ -548,7 +548,7 @@ function AdminGalleryApp() {
                 placeholder="Search attendee name..."
                 className="flex-1 bg-slate-950/90 border border-white/15 focus:border-emerald-400 rounded-xl px-3.5 py-2 text-sm text-white placeholder:text-slate-500 focus:outline-none"
               />
-              <div className="flex items-center gap-1.5 shrink-0">
+              <div className="flex flex-wrap items-center gap-1.5 shrink-0">
                 {(
                   [
                     ['all', 'All'],
